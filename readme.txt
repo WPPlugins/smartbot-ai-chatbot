@@ -4,7 +4,7 @@ Tags: chatbot, ai, customer support, live chat, ai chatbot
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,10 @@ A SmartBot subscription is required to use the chatbot service. Sign up at [stud
 
 == Changelog ==
 
+= 1.0.3 =
+* Enhanced privacy policy text (OpenAI Zero Data Retention, EU servers, localStorage)
+* GDPR compliance improvements
+
 = 1.0.2 =
 * Added Pro upgrade path and feature highlights
 * Added Go Pro link to plugin action links
@@ -124,6 +128,10 @@ A SmartBot subscription is required to use the chatbot service. Sign up at [stud
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+* Enhanced privacy policy text (OpenAI Zero Data Retention, EU servers, localStorage)
+* GDPR compliance improvements
 
 = 1.0.2 =
 Added Pro upgrade path and feature highlights.

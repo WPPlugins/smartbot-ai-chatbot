@@ -3,7 +3,7 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            StudioMeyer
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.2' );
+define( 'SMBOT_VERSION', '1.0.3' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -69,7 +69,7 @@ final class SmartBot_WP {
         }
         wp_add_privacy_policy_content(
             __( 'SmartBot — AI Chatbot', 'smartbot-ai-chatbot' ),
-            wp_kses_post( __( 'This site uses the SmartBot AI chatbot service provided by StudioMeyer (https://studiomeyer.io). When you interact with the chatbot widget, your messages and a randomly generated session ID are transmitted to SmartBot servers for AI processing. No cookies are used. No personally identifiable information is collected unless you voluntarily provide it in your messages. For more information, see the SmartBot Privacy Policy: https://studiomeyer.io/privacy', 'smartbot-ai-chatbot' ) )
+            wp_kses_post( __( 'This site uses the SmartBot AI chatbot service provided by StudioMeyer (https://studiomeyer.io). When you interact with the chatbot: Your messages are processed by AI (OpenAI API with Zero Data Retention — messages are not stored by OpenAI or used for training). A randomly generated session ID is stored in your browser\'s localStorage (no cookies). Your conversation history is stored on EU servers (Germany) for the duration of your session. No personally identifiable information is collected unless you voluntarily provide it. You can request deletion of your data by contacting the website operator. The chatbot widget is loaded from SmartBot servers. For more information, see the SmartBot Privacy Policy: https://studiomeyer.io/privacy', 'smartbot-ai-chatbot' ) )
         );
     }
 
