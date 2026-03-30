@@ -3,7 +3,7 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            StudioMeyer
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.1' );
+define( 'SMBOT_VERSION', '1.0.2' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -55,6 +55,9 @@ final class SmartBot_WP {
 
         // Settings link on plugins page
         add_filter( 'plugin_action_links_' . SMBOT_PLUGIN_BASENAME, [ $this, 'settings_link' ] );
+
+        // One-time activation notice
+        add_action( 'admin_notices', [ $this, 'activation_notice' ] );
     }
 
     /**
@@ -100,7 +103,46 @@ final class SmartBot_WP {
     public function settings_link( array $links ): array {
         $url = admin_url( 'options-general.php?page=smartbot-settings' );
         array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'smartbot-ai-chatbot' ) . '</a>' );
+
+        if ( ! defined( 'SMBOTPRO_VERSION' ) ) {
+            $links[] = '<a href="' . esc_url( 'https://studiomeyer.io/store/smartbot-wp-pro' ) . '" target="_blank" rel="noopener noreferrer" style="color: #c8a97e; font-weight: bold;">' . esc_html__( 'Go Pro', 'smartbot-ai-chatbot' ) . '</a>';
+        }
+
         return $links;
+    }
+
+    /**
+     * Show a one-time dismissible notice after plugin activation.
+     */
+    public function activation_notice(): void {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        if ( ! get_transient( 'smbot_activation_notice' ) ) {
+            return;
+        }
+
+        $settings_url = esc_url( admin_url( 'options-general.php?page=smartbot-settings' ) );
+        $pro_url      = esc_url( 'https://studiomeyer.io/store/smartbot-wp-pro' );
+
+        $allowed_html = [
+            'a'      => [ 'href' => [], 'target' => [], 'rel' => [] ],
+            'strong' => [],
+        ];
+
+        $message = sprintf(
+            /* translators: 1: opening settings link tag, 2: closing link tag, 3: opening Pro link tag, 4: closing link tag */
+            __( 'SmartBot is ready! Go to %1$sSettings%2$s to connect your account. Want analytics, custom branding & more? Check out %3$sSmartBot Pro%4$s.', 'smartbot-ai-chatbot' ),
+            '<a href="' . $settings_url . '">',
+            '</a>',
+            '<a href="' . $pro_url . '" target="_blank" rel="noopener noreferrer">',
+            '</a>'
+        );
+
+        echo '<div class="notice notice-success is-dismissible"><p>' . wp_kses( $message, $allowed_html ) . '</p></div>';
+
+        delete_transient( 'smbot_activation_notice' );
     }
 
     public function enqueue_admin_assets( string $hook ): void {
@@ -211,14 +253,14 @@ final class SmartBot_WP {
             wp_kses( $status, $allowed_html )
         );
         $signup_link = sprintf(
-            '<a href="%s" target="_blank">%s</a>',
+            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
             esc_url( 'https://studiomeyer.io/store/smartbot-ai' ),
             esc_html__( 'Sign up here', 'smartbot-ai-chatbot' )
         );
         echo '<p class="description">';
         /* translators: %s: signup link (HTML anchor tag) */
         $text = __( 'Don\'t have an account? %s to get started.', 'smartbot-ai-chatbot' );
-        $allowed = [ 'a' => [ 'href' => [], 'target' => [] ] ];
+        $allowed = [ 'a' => [ 'href' => [], 'target' => [], 'rel' => [] ] ];
         printf( wp_kses( $text, $allowed ), wp_kses( $signup_link, $allowed ) );
         echo '</p>';
     }
@@ -237,7 +279,7 @@ final class SmartBot_WP {
         $settings = self::get_settings();
         $modes = [
             'all'            => __( 'All pages (global)', 'smartbot-ai-chatbot' ),
-            'pages_only'     => __( 'Specific pages only (use exclude list below)', 'smartbot-ai-chatbot' ),
+            'pages_only'     => __( 'All pages except excluded (use list below)', 'smartbot-ai-chatbot' ),
             'shortcode_only' => __( 'Only via [smartbot] shortcode', 'smartbot-ai-chatbot' ),
         ];
 
@@ -259,7 +301,7 @@ final class SmartBot_WP {
             esc_attr( SMBOT_OPTION_KEY ),
             esc_attr( $settings['exclude_pages'] )
         );
-        echo '<p class="description">' . esc_html__( 'Comma-separated page/post IDs where the chatbot should NOT appear. Only applies to "All pages" mode.', 'smartbot-ai-chatbot' ) . '</p>';
+        echo '<p class="description">' . esc_html__( 'Comma-separated page/post IDs where the chatbot should NOT appear. Applies to "All pages" and "All pages except excluded" modes.', 'smartbot-ai-chatbot' ) . '</p>';
     }
 
     // ─── Settings Page ──────────────────────────────────────
@@ -317,11 +359,32 @@ final class SmartBot_WP {
                     <li><?php esc_html_e( 'Multi-language support (DE, EN, ES)', 'smartbot-ai-chatbot' ); ?></li>
                 </ul>
                 <p>
-                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-ai' ); ?>" target="_blank" class="button">
+                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-ai' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
                         <?php esc_html_e( 'Learn More & Sign Up', 'smartbot-ai-chatbot' ); ?>
                     </a>
                 </p>
             </div>
+
+            <?php if ( ! defined( 'SMBOTPRO_VERSION' ) ) : ?>
+            <div class="smbot-info-box" style="border-left: 4px solid #c8a97e;">
+                <h3><?php echo esc_html( '⚡ ' . __( 'SmartBot Pro', 'smartbot-ai-chatbot' ) ); ?></h3>
+                <p><?php esc_html_e( 'Unlock powerful features to get more from your chatbot:', 'smartbot-ai-chatbot' ); ?></p>
+                <ul>
+                    <li><strong><?php esc_html_e( 'Analytics Dashboard', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Track conversations, messages, and visitor engagement', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><strong><?php esc_html_e( 'Custom Branding', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Match your brand colors, position, and bot name', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><strong><?php esc_html_e( 'CSV Export', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Download conversation data for analysis', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><strong><?php esc_html_e( 'Priority Support', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Direct support from our team', 'smartbot-ai-chatbot' ); ?></li>
+                </ul>
+                <p>
+                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-wp-pro' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background: #c8a97e; border-color: #b8996e;">
+                        <?php
+                        /* translators: price for Pro upgrade */
+                        esc_html_e( 'Upgrade to Pro — €39/year', 'smartbot-ai-chatbot' );
+                        ?>
+                    </a>
+                </p>
+            </div>
+            <?php endif; ?>
 
             <?php if ( ! empty( $settings['tenant_id'] ) ) : ?>
             <div class="smbot-info-box">
@@ -359,7 +422,7 @@ final class SmartBot_WP {
         }
 
         // Check excluded pages
-        if ( 'all' === $settings['display_mode'] && ! empty( $settings['exclude_pages'] ) ) {
+        if ( in_array( $settings['display_mode'], [ 'all', 'pages_only' ], true ) && ! empty( $settings['exclude_pages'] ) ) {
             $excluded = array_map( 'intval', array_filter( explode( ',', $settings['exclude_pages'] ) ) );
             if ( in_array( get_the_ID(), $excluded, true ) ) {
                 return;
@@ -431,7 +494,7 @@ final class SmartBot_WP {
 
 // Activation
 register_activation_hook( __FILE__, function (): void {
-    // Reserve for future use
+    set_transient( 'smbot_activation_notice', '1', 60 * 60 );
 });
 
 // Deactivation

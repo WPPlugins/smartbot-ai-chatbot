@@ -4,7 +4,7 @@ Tags: chatbot, ai, customer support, live chat, ai chatbot
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,15 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 * Exclude specific pages by ID
 * Show only via `[smartbot]` shortcode
 
+**Want more?**
+
+[SmartBot Pro](https://studiomeyer.io/store/smartbot-wp-pro) adds powerful features:
+
+* 📊 Analytics Dashboard — conversations, messages, visitor stats
+* 🎨 Custom Branding — colors, position, bot name
+* 📥 CSV Export — download conversation data
+* ⚡ Priority Support
+
 == Installation ==
 
 1. Upload the plugin to `/wp-content/plugins/smartbot-wp/`
@@ -63,6 +72,10 @@ Yes. SmartBot uses no cookies, no tracking pixels, and no third-party analytics.
 = Can I customize the appearance? =
 
 Yes. Colors, position (left/right), bot name, and greeting message can all be customized in your SmartBot dashboard.
+
+= Is there a Pro version? =
+
+Yes! SmartBot Pro adds analytics, custom branding, CSV export, and priority support. Visit studiomeyer.io/store/smartbot-wp-pro for details.
 
 = Does it work with page builders? =
 
@@ -92,6 +105,11 @@ A SmartBot subscription is required to use the chatbot service. Sign up at [stud
 
 == Changelog ==
 
+= 1.0.2 =
+* Added Pro upgrade path and feature highlights
+* Added Go Pro link to plugin action links
+* Added one-time activation notice with setup guidance
+
 = 1.0.1 =
 * Added WordPress Privacy Policy integration
 * Improved transient cache cleanup on settings change
@@ -106,6 +124,9 @@ A SmartBot subscription is required to use the chatbot service. Sign up at [stud
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Added Pro upgrade path and feature highlights.
 
 = 1.0.1 =
 Improved compliance and privacy policy integration.
