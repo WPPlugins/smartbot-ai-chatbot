@@ -1,0 +1,190 @@
+# Copyright (C) 2026 StudioMeyer
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartBot — AI Chatbot 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartbot-wp\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-03-12T20:11:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: smartbot-ai-chatbot\n"
+
+#. Plugin Name of the plugin
+#: smartbot-wp.php
+msgid "SmartBot — AI Chatbot"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: smartbot-wp.php
+msgid "https://studiomeyer.io/store/smartbot-ai"
+msgstr ""
+
+#. Description of the plugin
+#: smartbot-wp.php
+msgid "Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go."
+msgstr ""
+
+#. Author of the plugin
+#: smartbot-wp.php
+msgid "StudioMeyer"
+msgstr ""
+
+#. Author URI of the plugin
+#: smartbot-wp.php
+msgid "https://studiomeyer.io"
+msgstr ""
+
+#: smartbot-wp.php:78
+msgid "SmartBot Settings"
+msgstr ""
+
+#: smartbot-wp.php:79
+msgid "SmartBot"
+msgstr ""
+
+#: smartbot-wp.php:88
+msgid "Settings"
+msgstr ""
+
+#: smartbot-wp.php:109
+msgid "Connection"
+msgstr ""
+
+#: smartbot-wp.php:111
+msgid "Connect your SmartBot account. You can find your Tenant ID in your SmartBot dashboard."
+msgstr ""
+
+#: smartbot-wp.php:118
+msgid "Tenant ID"
+msgstr ""
+
+#: smartbot-wp.php:127
+msgid "Display Settings"
+msgstr ""
+
+#: smartbot-wp.php:129
+msgid "Control where and how the chatbot appears on your site."
+msgstr ""
+
+#: smartbot-wp.php:136
+msgid "Chatbot Active"
+msgstr ""
+
+#: smartbot-wp.php:144
+msgid "Show on"
+msgstr ""
+
+#: smartbot-wp.php:152
+msgid "Exclude Pages"
+msgstr ""
+
+#: smartbot-wp.php:179
+msgid "Connected"
+msgstr ""
+
+#: smartbot-wp.php:180
+msgid "Invalid Tenant ID"
+msgstr ""
+
+#: smartbot-wp.php:195
+msgid "Sign up here"
+msgstr ""
+
+#. translators: %s: signup link (HTML anchor tag)
+#: smartbot-wp.php:199
+#, php-format
+msgid "Don't have an account? %s to get started."
+msgstr ""
+
+#: smartbot-wp.php:211
+msgid "Enable chatbot on frontend"
+msgstr ""
+
+#: smartbot-wp.php:218
+msgid "All pages (global)"
+msgstr ""
+
+#: smartbot-wp.php:219
+msgid "Specific pages only (use exclude list below)"
+msgstr ""
+
+#: smartbot-wp.php:220
+msgid "Only via [smartbot] shortcode"
+msgstr ""
+
+#: smartbot-wp.php:241
+msgid "Comma-separated page/post IDs where the chatbot should NOT appear. Only applies to \"All pages\" mode."
+msgstr ""
+
+#: smartbot-wp.php:261
+msgid "SmartBot is connected and active."
+msgstr ""
+
+#: smartbot-wp.php:264
+msgid "Tenant ID is set but could not be verified. Check your connection."
+msgstr ""
+
+#: smartbot-wp.php:267
+msgid "Enter your Tenant ID to connect SmartBot."
+msgstr ""
+
+#: smartbot-wp.php:273
+msgid "Embed Code (for reference)"
+msgstr ""
+
+#: smartbot-wp.php:275
+msgid "This plugin handles embedding automatically — no manual code needed."
+msgstr ""
+
+#: smartbot-wp.php:288
+msgid "What is SmartBot?"
+msgstr ""
+
+#: smartbot-wp.php:289
+msgid "SmartBot is an AI-powered chatbot that learns from your website content and answers visitor questions 24/7. Features include:"
+msgstr ""
+
+#: smartbot-wp.php:291
+msgid "AI-powered responses based on your site content"
+msgstr ""
+
+#: smartbot-wp.php:292
+msgid "Visitor memory across sessions"
+msgstr ""
+
+#: smartbot-wp.php:293
+msgid "Support ticket escalation"
+msgstr ""
+
+#: smartbot-wp.php:294
+msgid "GDPR-compliant, no cookies required"
+msgstr ""
+
+#: smartbot-wp.php:295
+msgid "Custom branding and colors"
+msgstr ""
+
+#: smartbot-wp.php:296
+msgid "Multi-language support (DE, EN, ES)"
+msgstr ""
+
+#: smartbot-wp.php:300
+msgid "Learn More & Sign Up"
+msgstr ""
+
+#: smartbot-wp.php:307
+msgid "Shortcode Usage"
+msgstr ""
+
+#: smartbot-wp.php:308
+msgid "You can also embed the chatbot on specific pages using:"
+msgstr ""
+
+#: smartbot-wp.php:310
+msgid "Set \"Show on\" to \"Only via shortcode\" to disable automatic embedding and control placement manually."
+msgstr ""
