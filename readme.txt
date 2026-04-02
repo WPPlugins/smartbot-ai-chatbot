@@ -4,7 +4,7 @@ Tags: chatbot, ai, customer support, live chat, ai chatbot
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,8 +27,8 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 
 **How it works:**
 
-1. Sign up at [studiomeyer.io/store/smartbot-ai](https://studiomeyer.io/store/smartbot-ai)
-2. Get your Tenant ID from the dashboard
+1. Start your free trial at [smartbot.studiomeyer.io/register](https://smartbot.studiomeyer.io/register)
+2. Get your Tenant ID after setup
 3. Install this plugin and enter your Tenant ID
 4. Done — your AI chatbot is live
 
@@ -63,7 +63,7 @@ No API keys needed. You just need a SmartBot account and your Tenant ID.
 
 = How much does SmartBot cost? =
 
-SmartBot requires a subscription. Visit studiomeyer.io/store/smartbot-ai for current pricing and plans.
+SmartBot has a free plan with 50 messages per month — no credit card needed. Paid plans start at 19 EUR/month for 2,000 messages. Visit studiomeyer.io/store/smartbot-ai for details.
 
 = Is it GDPR compliant? =
 
@@ -95,7 +95,7 @@ This plugin relies on the StudioMeyer SmartBot SaaS service to function. The cha
 * **Privacy Policy:** [https://studiomeyer.io/privacy](https://studiomeyer.io/privacy)
 * **Terms of Service:** [https://studiomeyer.io/terms](https://studiomeyer.io/terms)
 
-A SmartBot subscription is required to use the chatbot service. Sign up at [studiomeyer.io/store/smartbot-ai](https://studiomeyer.io/store/smartbot-ai).
+Start your 14-day free trial at [smartbot.studiomeyer.io/register](https://smartbot.studiomeyer.io/register). No credit card required.
 
 == Screenshots ==
 
@@ -104,6 +104,12 @@ A SmartBot subscription is required to use the chatbot service. Sign up at [stud
 3. Floating chatbot widget — the AI chatbot appears on your website.
 
 == Changelog ==
+
+= 1.0.4 =
+* New: Free trial registration — get started in 30 seconds at smartbot.studiomeyer.io/register
+* New: Direct signup link in plugin settings (no manual Tenant ID needed)
+* Improved: Browser autofill support for email fields
+* Improved: Updated translation template (.pot file)
 
 = 1.0.3 =
 * Enhanced privacy policy text (OpenAI Zero Data Retention, EU servers, localStorage)
@@ -128,6 +134,9 @@ A SmartBot subscription is required to use the chatbot service. Sign up at [stud
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Free trial registration is now available! Sign up at smartbot.studiomeyer.io/register to get your Tenant ID in seconds.
 
 = 1.0.3 =
 * Enhanced privacy policy text (OpenAI Zero Data Retention, EU servers, localStorage)

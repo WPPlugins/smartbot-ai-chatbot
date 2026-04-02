@@ -3,8 +3,9 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.0
+ * Tested up to:      6.9
  * Requires PHP:      8.0
  * Author:            StudioMeyer
  * Author URI:        https://studiomeyer.io
@@ -18,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.3' );
+define( 'SMBOT_VERSION', '1.0.4' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -232,12 +233,13 @@ final class SmartBot_WP {
     // ─── Field Renderers ────────────────────────────────────
 
     public function render_tenant_id_field(): void {
-        $settings = self::get_settings();
-        $value    = esc_attr( $settings['tenant_id'] );
-        $status   = '';
+        $settings  = self::get_settings();
+        $raw_value = $settings['tenant_id'];
+        $value     = esc_attr( $raw_value );
+        $status    = '';
 
-        if ( ! empty( $value ) ) {
-            $valid  = $this->validate_tenant( $value );
+        if ( ! empty( $raw_value ) ) {
+            $valid  = $this->validate_tenant( $raw_value );
             $status = $valid
                 ? '<span class="smbot-status smbot-status-ok">' . esc_html__( 'Connected', 'smartbot-ai-chatbot' ) . '</span>'
                 : '<span class="smbot-status smbot-status-error">' . esc_html__( 'Invalid Tenant ID', 'smartbot-ai-chatbot' ) . '</span>';
@@ -254,7 +256,7 @@ final class SmartBot_WP {
         );
         $signup_link = sprintf(
             '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-            esc_url( 'https://studiomeyer.io/store/smartbot-ai' ),
+            esc_url( 'https://smartbot.studiomeyer.io/register' ),
             esc_html__( 'Sign up here', 'smartbot-ai-chatbot' )
         );
         echo '<p class="description">';
@@ -359,8 +361,8 @@ final class SmartBot_WP {
                     <li><?php esc_html_e( 'Multi-language support (DE, EN, ES)', 'smartbot-ai-chatbot' ); ?></li>
                 </ul>
                 <p>
-                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-ai' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
-                        <?php esc_html_e( 'Learn More & Sign Up', 'smartbot-ai-chatbot' ); ?>
+                    <a href="<?php echo esc_url( 'https://smartbot.studiomeyer.io/register' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
+                        <?php esc_html_e( 'Start Free Trial', 'smartbot-ai-chatbot' ); ?>
                     </a>
                 </p>
             </div>
@@ -501,6 +503,7 @@ register_activation_hook( __FILE__, function (): void {
 register_deactivation_hook( __FILE__, function (): void {
     // Clean up transients
     global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $wpdb->query(
         $wpdb->prepare(
             "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
