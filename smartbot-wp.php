@@ -3,7 +3,7 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Requires at least: 6.0
  * Tested up to:      7.0
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.6' );
+define( 'SMBOT_VERSION', '1.0.7' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -342,7 +342,7 @@ final class SmartBot_WP {
             echo '<button type="button" id="smbot-register-btn" class="button button-primary" style="background: #c8a97e; border-color: #b8996e;">';
             esc_html_e( 'Create Free Account', 'smartbot-ai-chatbot' );
             echo '</button>';
-            echo '<p class="description" style="margin-top: 6px;">' . esc_html__( '14-day free trial. Your Tenant ID will be filled in automatically.', 'smartbot-ai-chatbot' ) . '</p>';
+            echo '<p class="description" style="margin-top: 6px;">' . esc_html__( 'Free plan, no credit card needed. Your Tenant ID is filled in automatically.', 'smartbot-ai-chatbot' ) . '</p>';
             echo '<div id="smbot-register-msg" style="margin-top: 6px;"></div>';
             echo '</div>';
         } elseif ( $valid ) {

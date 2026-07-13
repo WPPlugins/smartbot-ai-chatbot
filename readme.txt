@@ -4,7 +4,7 @@ Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 
 == Changelog ==
 
+= 1.0.7 =
+* Fix: The one-click account panel now says "Free plan, no credit card needed" instead of "14-day free trial", so it matches the free plan (50 messages per month) described everywhere else. No functional changes.
+
 = 1.0.6 =
 * Compatibility: Tested up to WordPress 7.0 (released May 2026).
 * Maintenance: Verified the connector, widget injection, and one-click registration against the new iframe-only block editor and the updated script loading in WordPress 7.0. No changes were required for your sites.
@@ -163,6 +166,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Clarifies the free-plan wording on the settings page. No functional changes.
 
 = 1.0.6 =
 Tested up to WordPress 7.0. Maintenance and compatibility update — no action needed.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartBot — AI Chatbot 1.0.6\n"
+"Project-Id-Version: SmartBot — AI Chatbot 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartbot-ai-chatbot\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-10T19:51:40+00:00\n"
+"POT-Creation-Date: 2026-07-13T15:40:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smartbot-ai-chatbot\n"
@@ -140,7 +140,7 @@ msgid "No account yet? Create one now:"
 msgstr ""
 
 #: smartbot-wp.php:345
-msgid "14-day free trial. Your Tenant ID will be filled in automatically."
+msgid "Free plan, no credit card needed. Your Tenant ID is filled in automatically."
 msgstr ""
 
 #: smartbot-wp.php:350
