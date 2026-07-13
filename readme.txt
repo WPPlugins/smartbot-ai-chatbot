@@ -1,10 +1,10 @@
 === SmartBot — AI Chatbot ===
 Contributors: studiomeyerio
-Tags: chatbot, ai, customer support, live chat, ai chatbot
+Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 
 **How it works:**
 
-1. Start your free trial at [smartbot.studiomeyer.io/register](https://smartbot.studiomeyer.io/register)
+1. Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.studiomeyer.io/register)
 2. Get your Tenant ID after setup
 3. Install this plugin and enter your Tenant ID
 4. Done — your AI chatbot is live
@@ -47,13 +47,25 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 * 📥 CSV Export — download conversation data
 * ⚡ Priority Support
 
+= More free plugins by StudioMeyer =
+
+* [AI-Ready WP](https://wordpress.org/plugins/ai-ready-wp/) — make your whole site discoverable by AI agents with agents.json, llms.txt, JSON-LD, and an SEO module.
+* [Agent Discovery for WooCommerce](https://wordpress.org/plugins/studiomeyer-agent-discovery-for-woocommerce/) — AI shopping-agent discovery endpoints for WooCommerce stores.
+
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/smartbot-wp/`
-2. Activate the plugin through the 'Plugins' menu
-3. Go to Settings > SmartBot
-4. Enter your Tenant ID (from your SmartBot dashboard)
-5. Save — your chatbot is now live
+= Quick start (about 30 seconds) =
+
+1. In WordPress, go to **Plugins → Add New**, search for "SmartBot", then click **Install Now** and **Activate**.
+2. Open **Settings → SmartBot**. No account yet? Enter your email and click **Create Free Account** — your Tenant ID is filled in for you. Already have one? Paste the Tenant ID from your SmartBot dashboard.
+3. Click **Save**. Your AI chatbot is now live on every page — there is no code to copy.
+
+To show the chatbot on only some pages, use the display options or the `[smartbot]` shortcode.
+
+= Manual installation =
+
+1. Download the plugin ZIP.
+2. Go to **Plugins → Add New → Upload Plugin**, upload the ZIP, then click **Install Now** and **Activate**.
 
 == Frequently Asked Questions ==
 
@@ -63,7 +75,7 @@ No API keys needed. You just need a SmartBot account and your Tenant ID.
 
 = How much does SmartBot cost? =
 
-SmartBot has a free plan with 50 messages per month — no credit card needed. Paid plans start at 19 EUR/month for 2,000 messages. Visit studiomeyer.io/store/smartbot-ai for details.
+SmartBot has a free plan with 50 messages per month — no credit card needed. Paid plans with higher message limits are available; see [studiomeyer.io](https://studiomeyer.io) for current pricing.
 
 = Is it GDPR compliant? =
 
@@ -95,15 +107,32 @@ This plugin relies on the StudioMeyer SmartBot SaaS service to function. The cha
 * **Privacy Policy:** [https://studiomeyer.io/privacy](https://studiomeyer.io/privacy)
 * **Terms of Service:** [https://studiomeyer.io/terms](https://studiomeyer.io/terms)
 
-Start your 14-day free trial at [smartbot.studiomeyer.io/register](https://smartbot.studiomeyer.io/register). No credit card required.
+= Account registration and connection check (admin only) =
+
+* **One-click registration:** When you (the site admin) click "Create Free Account" on the settings page, the email address you entered plus your site domain, site name, and site language are sent to `smartbot.studiomeyer.io` to create your SmartBot account. Nothing is sent without that click.
+* **Tenant ID verification:** When a Tenant ID is saved, the plugin checks it against `smartbot.studiomeyer.io` when the settings page is loaded (result cached for one hour) to show the connection status. Only the Tenant ID itself is sent.
+* No visitor data is involved in either request.
+
+Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.studiomeyer.io/register). No credit card required.
 
 == Screenshots ==
 
-1. SmartBot settings page — enter your Tenant ID and configure display options.
-2. Connection status banner — shows if SmartBot is connected and active.
-3. Floating chatbot widget — the AI chatbot appears on your website.
+1. SmartBot settings — connect with your Tenant ID, choose where the chatbot appears, and it embeds automatically (no code to paste).
+2. Connected and linked — a green status confirms SmartBot is live on your site.
+3. What SmartBot does — AI answers trained on your content, visitor memory, ticket escalation, GDPR-friendly, and DE/EN/ES support.
 
 == Changelog ==
+
+= 1.0.6 =
+* Compatibility: Tested up to WordPress 7.0 (released May 2026).
+* Maintenance: Verified the connector, widget injection, and one-click registration against the new iframe-only block editor and the updated script loading in WordPress 7.0. No changes were required for your sites.
+* Fix: The settings page no longer shows "Your SmartBot account is linked" next to a Tenant ID that failed verification. An unverified ID now gets a clear hint to double-check it in the SmartBot dashboard.
+* Housekeeping: Bundled the GPL v2 license text (LICENSE.txt) with the plugin.
+
+= 1.0.5 =
+* New: One-click registration directly from WP Admin — no external signup needed
+* New: Email + domain auto-detected, Tenant ID filled in automatically
+* Improved: 14-day free trial starts instantly from Settings page
 
 = 1.0.4 =
 * New: Free trial registration — get started in 30 seconds at smartbot.studiomeyer.io/register
@@ -134,6 +163,12 @@ Start your 14-day free trial at [smartbot.studiomeyer.io/register](https://smart
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Tested up to WordPress 7.0. Maintenance and compatibility update — no action needed.
+
+= 1.0.5 =
+One-click registration from WP Admin! No external signup needed — enter your email, get your Tenant ID instantly.
 
 = 1.0.4 =
 Free trial registration is now available! Sign up at smartbot.studiomeyer.io/register to get your Tenant ID in seconds.

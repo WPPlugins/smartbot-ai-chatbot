@@ -3,9 +3,9 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.4
+ * Version:           1.0.6
  * Requires at least: 6.0
- * Tested up to:      6.9
+ * Tested up to:      7.0
  * Requires PHP:      8.0
  * Author:            StudioMeyer
  * Author URI:        https://studiomeyer.io
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.4' );
+define( 'SMBOT_VERSION', '1.0.6' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -59,6 +59,9 @@ final class SmartBot_WP {
 
         // One-time activation notice
         add_action( 'admin_notices', [ $this, 'activation_notice' ] );
+
+        // AJAX handler for inline registration
+        add_action( 'wp_ajax_smbot_register', [ $this, 'ajax_register' ] );
     }
 
     /**
@@ -151,6 +154,77 @@ final class SmartBot_WP {
             return;
         }
         wp_enqueue_style( 'smbot-admin', SMBOT_PLUGIN_URL . 'admin/css/admin.css', [], SMBOT_VERSION );
+
+        // One-click registration script — external file + wp_localize_script.
+        // No inline heredoc (WordPress.org Plugin Check compliant).
+        wp_enqueue_script(
+            'smbot-register',
+            SMBOT_PLUGIN_URL . 'admin/js/register.js',
+            [ 'jquery' ],
+            SMBOT_VERSION,
+            true
+        );
+        wp_localize_script( 'smbot-register', 'smbotRegister', [
+            'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+            'nonce'   => wp_create_nonce( 'smbot_register' ),
+            'i18n'    => [
+                'invalidEmail' => __( 'Please enter a valid email address.', 'smartbot-ai-chatbot' ),
+                'registering'  => __( 'Registering...', 'smartbot-ai-chatbot' ),
+                'created'      => __( 'Account created! Tenant ID filled in — click Save Changes.', 'smartbot-ai-chatbot' ),
+                'existing'     => __( 'Existing account found! Tenant ID filled in — click Save Changes.', 'smartbot-ai-chatbot' ),
+                'failed'       => __( 'Registration failed.', 'smartbot-ai-chatbot' ),
+                'connError'    => __( 'Connection error. Try again.', 'smartbot-ai-chatbot' ),
+                'buttonLabel'  => __( 'Create Free Account', 'smartbot-ai-chatbot' ),
+            ],
+        ] );
+    }
+
+    /**
+     * AJAX handler: register SmartBot account from WP Admin.
+     * Calls /api/smartbot/register on the SaaS backend.
+     */
+    public function ajax_register(): void {
+        check_ajax_referer( 'smbot_register' );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => 'Unauthorized' ], 403 );
+        }
+
+        $email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+        if ( empty( $email ) || ! is_email( $email ) ) {
+            wp_send_json_error( [ 'message' => 'Valid email required.' ], 400 );
+        }
+
+        $domain = wp_parse_url( home_url(), PHP_URL_HOST ) ?? '';
+
+        $response = wp_remote_post( SMBOT_API_BASE . '/api/smartbot/register', [
+            'timeout' => 15,
+            'headers' => [ 'Content-Type' => 'application/json' ],
+            'body'    => wp_json_encode( [
+                'email'        => $email,
+                'domain'       => $domain,
+                'company_name' => get_bloginfo( 'name' ),
+                'locale'       => substr( get_locale(), 0, 2 ),
+            ] ),
+        ] );
+
+        if ( is_wp_error( $response ) ) {
+            wp_send_json_error( [ 'message' => 'Could not reach SmartBot server.' ], 502 );
+        }
+
+        $code = wp_remote_retrieve_response_code( $response );
+        $body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+        if ( $code === 200 && ! empty( $body['tenant_id'] ) ) {
+            wp_send_json_success( [
+                'tenant_id'     => sanitize_text_field( $body['tenant_id'] ),
+                'trial_ends_at' => isset( $body['trial_ends_at'] ) ? sanitize_text_field( (string) $body['trial_ends_at'] ) : null,
+                'created'       => ! empty( $body['created'] ),
+            ] );
+        } else {
+            $msg = $body['message'] ?? 'Registration failed. Try again.';
+            wp_send_json_error( [ 'message' => sanitize_text_field( $msg ) ], $code ?: 500 );
+        }
     }
 
     // ─── Settings Registration ──────────────────────────────
@@ -237,6 +311,7 @@ final class SmartBot_WP {
         $raw_value = $settings['tenant_id'];
         $value     = esc_attr( $raw_value );
         $status    = '';
+        $valid     = false;
 
         if ( ! empty( $raw_value ) ) {
             $valid  = $this->validate_tenant( $raw_value );
@@ -254,17 +329,41 @@ final class SmartBot_WP {
             esc_attr( $value ),
             wp_kses( $status, $allowed_html )
         );
-        $signup_link = sprintf(
-            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-            esc_url( 'https://smartbot.studiomeyer.io/register' ),
-            esc_html__( 'Sign up here', 'smartbot-ai-chatbot' )
-        );
-        echo '<p class="description">';
-        /* translators: %s: signup link (HTML anchor tag) */
-        $text = __( 'Don\'t have an account? %s to get started.', 'smartbot-ai-chatbot' );
-        $allowed = [ 'a' => [ 'href' => [], 'target' => [], 'rel' => [] ] ];
-        printf( wp_kses( $text, $allowed ), wp_kses( $signup_link, $allowed ) );
-        echo '</p>';
+
+        // Show inline registration form if no tenant ID is set
+        if ( empty( $raw_value ) ) {
+            $admin_email = get_option( 'admin_email', '' );
+            echo '<div id="smbot-register-form" style="margin-top: 12px; padding: 12px 16px; background: #f0f0f1; border-left: 4px solid #c8a97e; border-radius: 2px;">';
+            echo '<p style="margin: 0 0 8px;"><strong>' . esc_html__( 'No account yet? Create one now:', 'smartbot-ai-chatbot' ) . '</strong></p>';
+            printf(
+                '<input type="email" id="smbot-register-email" value="%s" class="regular-text" placeholder="your@email.com" style="margin-right: 8px;" />',
+                esc_attr( $admin_email )
+            );
+            echo '<button type="button" id="smbot-register-btn" class="button button-primary" style="background: #c8a97e; border-color: #b8996e;">';
+            esc_html_e( 'Create Free Account', 'smartbot-ai-chatbot' );
+            echo '</button>';
+            echo '<p class="description" style="margin-top: 6px;">' . esc_html__( '14-day free trial. Your Tenant ID will be filled in automatically.', 'smartbot-ai-chatbot' ) . '</p>';
+            echo '<div id="smbot-register-msg" style="margin-top: 6px;"></div>';
+            echo '</div>';
+        } elseif ( $valid ) {
+            echo '<p class="description">';
+            echo esc_html__( 'Your SmartBot account is linked. Manage it at ', 'smartbot-ai-chatbot' );
+            printf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+                esc_url( 'https://smartbot.studiomeyer.io/dashboard' ),
+                esc_html__( 'smartbot.studiomeyer.io', 'smartbot-ai-chatbot' )
+            );
+            echo '</p>';
+        } else {
+            echo '<p class="description">';
+            echo esc_html__( 'This Tenant ID could not be verified. Double-check it in your ', 'smartbot-ai-chatbot' );
+            printf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+                esc_url( 'https://smartbot.studiomeyer.io/dashboard' ),
+                esc_html__( 'SmartBot dashboard', 'smartbot-ai-chatbot' )
+            );
+            echo '</p>';
+        }
     }
 
     public function render_enabled_field(): void {
@@ -361,8 +460,8 @@ final class SmartBot_WP {
                     <li><?php esc_html_e( 'Multi-language support (DE, EN, ES)', 'smartbot-ai-chatbot' ); ?></li>
                 </ul>
                 <p>
-                    <a href="<?php echo esc_url( 'https://smartbot.studiomeyer.io/register' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
-                        <?php esc_html_e( 'Start Free Trial', 'smartbot-ai-chatbot' ); ?>
+                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-ai' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
+                        <?php esc_html_e( 'Learn More', 'smartbot-ai-chatbot' ); ?>
                     </a>
                 </p>
             </div>
