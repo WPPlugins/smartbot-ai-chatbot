@@ -4,7 +4,7 @@ Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 
 == Changelog ==
 
+= 1.0.9 =
+* New: Full Spanish (es_ES) translation of the plugin interface — the admin UI is now available in English and Spanish.
+
 = 1.0.8 =
 * New: A guided setup wizard now opens right after activation and gets your chatbot live in about a minute — create a free account, choose where the bot appears, done. No more hunting through settings.
 * New: A friendly, one-time review request appears a week after setup. Dismiss it once and it never comes back.
@@ -171,6 +174,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.9 =
+Adds a full Spanish (es_ES) interface translation.
 
 = 1.0.8 =
 Adds a guided setup wizard that gets your chatbot live in about a minute. No action needed on existing sites.
