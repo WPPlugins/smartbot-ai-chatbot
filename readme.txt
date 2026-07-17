@@ -4,7 +4,7 @@ Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,7 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 
 * [AI-Ready WP](https://wordpress.org/plugins/ai-ready-wp/) — make your whole site discoverable by AI agents with agents.json, llms.txt, JSON-LD, and an SEO module.
 * [Agent Discovery for WooCommerce](https://wordpress.org/plugins/studiomeyer-agent-discovery-for-woocommerce/) — AI shopping-agent discovery endpoints for WooCommerce stores.
+* [StudioMeyer Barrierefrei-Check](https://wordpress.org/plugins/studiomeyer-barrierefrei-check/) — find WCAG/BFSG accessibility problems and generate the required accessibility statement.
 
 == Installation ==
 
@@ -123,6 +124,10 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 
 == Changelog ==
 
+= 1.0.8 =
+* New: A guided setup wizard now opens right after activation and gets your chatbot live in about a minute — create a free account, choose where the bot appears, done. No more hunting through settings.
+* New: A friendly, one-time review request appears a week after setup. Dismiss it once and it never comes back.
+
 = 1.0.7 =
 * Fix: The one-click account panel now says "Free plan, no credit card needed" instead of "14-day free trial", so it matches the free plan (50 messages per month) described everywhere else. No functional changes.
 
@@ -166,6 +171,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+Adds a guided setup wizard that gets your chatbot live in about a minute. No action needed on existing sites.
 
 = 1.0.7 =
 Clarifies the free-plan wording on the settings page. No functional changes.

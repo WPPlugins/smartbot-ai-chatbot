@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-13T15:40:51+00:00\n"
+"POT-Creation-Date: 2026-07-13T17:56:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smartbot-ai-chatbot\n"
@@ -40,6 +40,133 @@ msgstr ""
 msgid "https://studiomeyer.io"
 msgstr ""
 
+#: includes/class-smbot-setup.php:68
+#: includes/class-smbot-setup.php:69
+#: includes/class-smbot-setup.php:253
+msgid "SmartBot Setup"
+msgstr ""
+
+#: includes/class-smbot-setup.php:248
+msgid "Welcome"
+msgstr ""
+
+#: includes/class-smbot-setup.php:249
+#: includes/class-smbot-setup.php:301
+msgid "Connect"
+msgstr ""
+
+#: includes/class-smbot-setup.php:250
+msgid "Display"
+msgstr ""
+
+#: includes/class-smbot-setup.php:251
+msgid "Done"
+msgstr ""
+
+#: includes/class-smbot-setup.php:267
+msgid "Add an AI chatbot that answers your visitors 24/7. This takes about a minute — no code, no API keys."
+msgstr ""
+
+#: includes/class-smbot-setup.php:269
+msgid "Answers questions from your own site content"
+msgstr ""
+
+#: includes/class-smbot-setup.php:270
+msgid "Free plan: 50 messages per month, no credit card"
+msgstr ""
+
+#: includes/class-smbot-setup.php:271
+msgid "GDPR-friendly, no cookies"
+msgstr ""
+
+#: includes/class-smbot-setup.php:273
+msgid "Get Started"
+msgstr ""
+
+#: includes/class-smbot-setup.php:281
+msgid "Connect your SmartBot account. No account yet? Create a free one right here."
+msgstr ""
+
+#: includes/class-smbot-setup.php:288
+msgid "Your email"
+msgstr ""
+
+#: includes/class-smbot-setup.php:290
+#: smartbot-wp.php:177
+#: smartbot-wp.php:343
+msgid "Create Free Account"
+msgstr ""
+
+#: includes/class-smbot-setup.php:291
+#: smartbot-wp.php:345
+msgid "Free plan, no credit card needed. Your Tenant ID is filled in automatically."
+msgstr ""
+
+#: includes/class-smbot-setup.php:295
+msgid "I already have a Tenant ID"
+msgstr ""
+
+#: includes/class-smbot-setup.php:308
+msgid "Where should the chatbot appear?"
+msgstr ""
+
+#: includes/class-smbot-setup.php:312
+msgid "On every page (recommended)"
+msgstr ""
+
+#: includes/class-smbot-setup.php:313
+msgid "Only where I place the [smartbot] shortcode"
+msgstr ""
+
+#: includes/class-smbot-setup.php:314
+msgid "Continue"
+msgstr ""
+
+#: includes/class-smbot-setup.php:326
+msgid "Your SmartBot is live! It now answers visitors on your site."
+msgstr ""
+
+#: includes/class-smbot-setup.php:327
+msgid "Almost there — add your Tenant ID on the settings page to go live."
+msgstr ""
+
+#: includes/class-smbot-setup.php:331
+msgid "View your site"
+msgstr ""
+
+#: includes/class-smbot-setup.php:332
+msgid "Open settings"
+msgstr ""
+
+#: includes/class-smbot-setup.php:343
+#: smartbot-wp.php:171
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-smbot-setup.php:344
+msgid "Please enter your Tenant ID."
+msgstr ""
+
+#: includes/class-smbot-setup.php:345
+msgid "Could not reach the SmartBot server. Please try again."
+msgstr ""
+
+#: includes/class-smbot-setup.php:346
+msgid "Account creation failed. Please try again or paste an existing Tenant ID."
+msgstr ""
+
+#: includes/class-smbot-setup.php:374
+msgid "Enjoying SmartBot? A quick review on WordPress.org would really help us — it takes a minute."
+msgstr ""
+
+#: includes/class-smbot-setup.php:375
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-smbot-setup.php:376
+msgid "No thanks"
+msgstr ""
+
 #: smartbot-wp.php:76
 msgid "This site uses the SmartBot AI chatbot service provided by StudioMeyer (https://studiomeyer.io). When you interact with the chatbot: Your messages are processed by AI (OpenAI API with Zero Data Retention — messages are not stored by OpenAI or used for training). A randomly generated session ID is stored in your browser's localStorage (no cookies). Your conversation history is stored on EU servers (Germany) for the duration of your session. No personally identifiable information is collected unless you voluntarily provide it. You can request deletion of your data by contacting the website operator. The chatbot widget is loaded from SmartBot servers. For more information, see the SmartBot Privacy Policy: https://studiomeyer.io/privacy"
 msgstr ""
@@ -66,10 +193,6 @@ msgstr ""
 msgid "SmartBot is ready! Go to %1$sSettings%2$s to connect your account. Want analytics, custom branding & more? Check out %3$sSmartBot Pro%4$s."
 msgstr ""
 
-#: smartbot-wp.php:171
-msgid "Please enter a valid email address."
-msgstr ""
-
 #: smartbot-wp.php:172
 msgid "Registering..."
 msgstr ""
@@ -88,11 +211,6 @@ msgstr ""
 
 #: smartbot-wp.php:176
 msgid "Connection error. Try again."
-msgstr ""
-
-#: smartbot-wp.php:177
-#: smartbot-wp.php:343
-msgid "Create Free Account"
 msgstr ""
 
 #: smartbot-wp.php:240
@@ -137,10 +255,6 @@ msgstr ""
 
 #: smartbot-wp.php:337
 msgid "No account yet? Create one now:"
-msgstr ""
-
-#: smartbot-wp.php:345
-msgid "Free plan, no credit card needed. Your Tenant ID is filled in automatically."
 msgstr ""
 
 #: smartbot-wp.php:350
