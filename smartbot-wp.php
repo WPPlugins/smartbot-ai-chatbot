@@ -3,7 +3,7 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.9
+ * Version:           1.0.10
  * Requires at least: 6.0
  * Tested up to:      7.0
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.9' );
+define( 'SMBOT_VERSION', '1.0.10' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

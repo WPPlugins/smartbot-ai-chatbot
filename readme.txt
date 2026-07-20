@@ -4,13 +4,15 @@ Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Add an AI-powered chatbot to your WordPress site in 30 seconds. No coding required.
 
 == Description ==
+
+**Auf Deutsch:** SmartBot fügt Ihrer WordPress-Seite einen KI-Chatbot hinzu, der aus Ihren Inhalten lernt und Besucherfragen rund um die Uhr beantwortet — in unter einer Minute eingerichtet, ohne Programmierung. DSGVO-konform (keine Cookies), mit dauerhaft kostenlosem Tarif. Bedienoberfläche und Chatbot sprechen Deutsch, Englisch und Spanisch.
 
 SmartBot is an AI-powered chatbot that learns from your website content and answers visitor questions 24/7.
 
@@ -52,6 +54,7 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 * [AI-Ready WP](https://wordpress.org/plugins/ai-ready-wp/) — make your whole site discoverable by AI agents with agents.json, llms.txt, JSON-LD, and an SEO module.
 * [Agent Discovery for WooCommerce](https://wordpress.org/plugins/studiomeyer-agent-discovery-for-woocommerce/) — AI shopping-agent discovery endpoints for WooCommerce stores.
 * [StudioMeyer Barrierefrei-Check](https://wordpress.org/plugins/studiomeyer-barrierefrei-check/) — find WCAG/BFSG accessibility problems and generate the required accessibility statement.
+* [Transparency Toolkit for the EU AI Act](https://wordpress.org/plugins/studiomeyer-ai-transparency-toolkit/) — add EU AI Act Article 50 transparency: chatbot disclosure, AI-content labels, and a DE/EN/ES notice generator.
 
 == Installation ==
 
@@ -124,6 +127,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 
 == Changelog ==
 
+= 1.0.10 =
+* New: Full German (de_DE) translation of the plugin interface — the admin UI now speaks English, German and Spanish.
+
 = 1.0.9 =
 * New: Full Spanish (es_ES) translation of the plugin interface — the admin UI is now available in English and Spanish.
 
@@ -174,6 +180,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.10 =
+Adds a full German (de_DE) interface translation.
 
 = 1.0.9 =
 Adds a full Spanish (es_ES) interface translation.
