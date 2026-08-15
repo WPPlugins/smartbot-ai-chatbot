@@ -3,9 +3,9 @@
  * Plugin Name:       SmartBot — AI Chatbot
  * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.10
+ * Version:           1.0.11
  * Requires at least: 6.0
- * Tested up to:      7.0
+ * Tested up to:      7.1
  * Requires PHP:      8.0
  * Author:            StudioMeyer
  * Author URI:        https://studiomeyer.io
@@ -19,12 +19,64 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.10' );
+define( 'SMBOT_VERSION', '1.0.11' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'SMBOT_OPTION_KEY', 'smbot_settings' );
-define( 'SMBOT_API_BASE', 'https://smartbot.studiomeyer.io' );
+/**
+ * Antwort-Sprachen des Bots.
+ *
+ * Muss zur Allowlist im Dienst passen (lib/smartbot/languages.ts). Der Dienst
+ * prueft ohnehin selbst und verwirft, was er nicht kennt — diese Liste steuert
+ * nur, was hier zur Auswahl steht. Ein Code, der hier fehlt, ist also kein
+ * Sicherheitsproblem, sondern nur nicht anwaehlbar.
+ *
+ * Absichtlich als Konstante und nicht per API geholt: die Einstellungsseite
+ * soll auch dann bedienbar sein, wenn der Dienst gerade nicht erreichbar ist.
+ */
+define( 'SMBOT_LANGUAGES', [
+    'de' => 'Deutsch',
+    'en' => 'English',
+    'es' => 'Español',
+    'fr' => 'Français',
+    'it' => 'Italiano',
+    'nl' => 'Nederlands',
+    'pt' => 'Português',
+    'pl' => 'Polski',
+    'sv' => 'Svenska',
+    'da' => 'Dansk',
+    'nb' => 'Norsk bokmål',
+    'fi' => 'Suomi',
+    'cs' => 'Čeština',
+    'sk' => 'Slovenčina',
+    'hu' => 'Magyar',
+    'ro' => 'Română',
+    'bg' => 'Български',
+    'el' => 'Ελληνικά',
+    'tr' => 'Türkçe',
+    'ru' => 'Русский',
+    'uk' => 'Українська',
+    'ca' => 'Català',
+    'hr' => 'Hrvatski',
+    'sl' => 'Slovenščina',
+    'et' => 'Eesti',
+    'lv' => 'Latviešu',
+    'lt' => 'Lietuvių',
+    'ja' => '日本語',
+    'zh' => '中文',
+    'ko' => '한국어',
+] );
+/**
+ * Base URL of the SmartBot service.
+ *
+ * Guarded so a site can override it from wp-config.php. Without the guard the
+ * value was unreachable from outside the file, which made the plugin
+ * untestable against anything but production (S1923).
+ */
+if ( ! defined( 'SMBOT_API_BASE' ) ) {
+	define( 'SMBOT_API_BASE', 'https://smartbot.studiomeyer.io' );
+}
 
 /**
  * Main plugin class.
@@ -86,6 +138,9 @@ final class SmartBot_WP {
             'display_mode'  => 'all',   // all, pages_only, shortcode_only
             'exclude_pages'  => '',      // comma-separated page IDs
             'enabled'       => true,
+            // Leer = die im SmartBot-Konto eingestellte Sprache gilt.
+            // Sonst ein Sprachcode aus self::LANGUAGES oder 'auto'.
+            'language'      => '',
         ];
 
         $saved = get_option( SMBOT_OPTION_KEY, [] );
@@ -285,6 +340,14 @@ final class SmartBot_WP {
             'smartbot-settings',
             'smbot_display'
         );
+
+        add_settings_field(
+            'language',
+            __( 'Answer Language', 'smartbot-ai-chatbot' ),
+            [ $this, 'render_language_field' ],
+            'smartbot-settings',
+            'smbot_display'
+        );
     }
 
     public function sanitize_settings( $input ): array {
@@ -295,6 +358,15 @@ final class SmartBot_WP {
             ? $input['display_mode'] : 'all';
         $clean['exclude_pages'] = isset( $input['exclude_pages'] ) ? sanitize_text_field( $input['exclude_pages'] ) : '';
         $clean['enabled']      = ! empty( $input['enabled'] );
+
+        // Sprache: nur ein bekannter Code oder 'auto' — alles andere wird zu ''
+        // und heisst damit "die Einstellung im Konto gilt". Bewusst kein
+        // Durchreichen: der Wert landet in einer Skript-URL.
+        $language = isset( $input['language'] ) ? sanitize_key( $input['language'] ) : '';
+        // array_key_exists statt isset: isset() auf einem Konstanten-Ausdruck
+        // ist in PHP ein Fatal Error ("Cannot use isset() on the result of an
+        // expression"), kein stiller false-Wert.
+        $clean['language'] = ( 'auto' === $language || array_key_exists( $language, SMBOT_LANGUAGES ) ) ? $language : '';
 
         // Clear validation cache when tenant ID changes
         if ( $clean['tenant_id'] !== $old_settings['tenant_id'] ) {
@@ -405,6 +477,46 @@ final class SmartBot_WP {
         echo '<p class="description">' . esc_html__( 'Comma-separated page/post IDs where the chatbot should NOT appear. Applies to "All pages" and "All pages except excluded" modes.', 'smartbot-ai-chatbot' ) . '</p>';
     }
 
+    /**
+     * Answer language for this site.
+     *
+     * This overrides the language set in the SmartBot account, for this site
+     * only. It is deliberately a per-site setting and not a remote control of
+     * the account: the same account can be embedded on several sites, and each
+     * of them may need a different language. The value travels as a query
+     * parameter on the widget script and is validated again by the service.
+     */
+    public function render_language_field(): void {
+        $settings = self::get_settings();
+        $current  = $settings['language'];
+
+        printf( '<select name="%s[language]">', esc_attr( SMBOT_OPTION_KEY ) );
+
+        printf(
+            '<option value="" %s>%s</option>',
+            selected( $current, '', false ),
+            esc_html__( 'Use the language from my SmartBot account', 'smartbot-ai-chatbot' )
+        );
+
+        printf(
+            '<option value="auto" %s>%s</option>',
+            selected( $current, 'auto', false ),
+            esc_html__( 'Automatic (the visitor\'s language)', 'smartbot-ai-chatbot' )
+        );
+
+        foreach ( SMBOT_LANGUAGES as $code => $label ) {
+            printf(
+                '<option value="%s" %s>%s</option>',
+                esc_attr( $code ),
+                selected( $current, $code, false ),
+                esc_html( $label )
+            );
+        }
+
+        echo '</select>';
+        echo '<p class="description">' . esc_html__( 'Which language the chatbot answers in on this site. "Automatic" follows the language the visitor writes in. Changes take effect within 5 minutes, because the widget script is cached.', 'smartbot-ai-chatbot' ) . '</p>';
+    }
+
     // ─── Settings Page ──────────────────────────────────────
 
     public function render_settings_page(): void {
@@ -435,7 +547,16 @@ final class SmartBot_WP {
             <?php if ( $connected ) : ?>
             <div class="smbot-embed-preview">
                 <h3><?php esc_html_e( 'Embed Code (for reference)', 'smartbot-ai-chatbot' ); ?></h3>
-                <code>&lt;script src="<?php echo esc_url( SMBOT_API_BASE . '/api/smartbot/widget/' . $settings['tenant_id'] . '.js' ); ?>"&gt;&lt;/script&gt;</code>
+                <?php
+                // Die Sprache gehoert mit in die angezeigte URL — sonst zeigt
+                // die Referenz einen Einbettungscode, der sich anders verhaelt
+                // als das, was das Plugin tatsaechlich ausliefert.
+                $preview_url = SMBOT_API_BASE . '/api/smartbot/widget/' . $settings['tenant_id'] . '.js';
+                if ( ! empty( $settings['language'] ) ) {
+                    $preview_url = add_query_arg( 'lang', $settings['language'], $preview_url );
+                }
+                ?>
+                <code>&lt;script src="<?php echo esc_url( $preview_url ); ?>"&gt;&lt;/script&gt;</code>
                 <p class="description"><?php esc_html_e( 'This plugin handles embedding automatically — no manual code needed.', 'smartbot-ai-chatbot' ); ?></p>
             </div>
             <?php endif; ?>
@@ -557,6 +678,16 @@ final class SmartBot_WP {
         }
 
         $script_url = SMBOT_API_BASE . '/api/smartbot/widget/' . $tenant_id . '.js';
+
+        // Sprache dieser Seite anhaengen, falls gesetzt. Leer heisst: nichts
+        // anhaengen, dann gilt die Einstellung aus dem SmartBot-Konto.
+        // Der Wert ist durch sanitize_settings() bereits auf einen bekannten
+        // Code oder 'auto' eingeschraenkt; add_query_arg kodiert zusaetzlich.
+        $settings = self::get_settings();
+        if ( ! empty( $settings['language'] ) ) {
+            $script_url = add_query_arg( 'lang', $settings['language'], $script_url );
+        }
+
         wp_enqueue_script( 'smbot-widget', $script_url, [], SMBOT_VERSION, [ 'strategy' => 'defer', 'in_footer' => true ] );
     }
 

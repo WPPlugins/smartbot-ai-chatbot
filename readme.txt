@@ -2,9 +2,9 @@
 Contributors: studiomeyerio
 Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,11 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 3. What SmartBot does — AI answers trained on your content, visitor memory, ticket escalation, GDPR-friendly, and DE/EN/ES support.
 
 == Changelog ==
+
+= 1.0.11 =
+* New: Choose the language your chatbot answers in, per site — 30 languages, or "Automatic" to follow the language each visitor writes in. Settings → SmartBot → Answer Language.
+* Fixed: The chatbot answered in German on sites whose language was neither English nor Spanish. A French, Italian or Dutch site would get German replies with no way to change it.
+* Fixed: The chat window itself (buttons, input placeholder, connection errors, the opening greeting) was always German, even when the bot replied in another language.
 
 = 1.0.10 =
 * New: Full German (de_DE) translation of the plugin interface — the admin UI now speaks English, German and Spanish.

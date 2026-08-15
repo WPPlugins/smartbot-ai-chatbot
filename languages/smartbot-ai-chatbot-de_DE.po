@@ -279,3 +279,16 @@ msgstr "Sie können den Chatbot auch auf bestimmten Seiten einbetten. Verwenden 
 
 msgid "Set \"Show on\" to \"Only via shortcode\" to disable automatic embedding and control placement manually."
 msgstr "Setzen Sie \"Anzeigen auf\" auf \"Nur über Shortcode\", um die automatische Einbettung zu deaktivieren und die Platzierung manuell zu steuern."
+
+# Antwort-Sprache (1.0.11)
+msgid "Answer Language"
+msgstr "Antwort-Sprache"
+
+msgid "Use the language from my SmartBot account"
+msgstr "Sprache aus meinem SmartBot-Konto übernehmen"
+
+msgid "Automatic (the visitor's language)"
+msgstr "Automatisch (die Sprache des Besuchers)"
+
+msgid "Which language the chatbot answers in on this site. \"Automatic\" follows the language the visitor writes in. Changes take effect within 5 minutes, because the widget script is cached."
+msgstr "In welcher Sprache der Chatbot auf dieser Website antwortet. \"Automatisch\" richtet sich nach der Sprache, in der der Besucher schreibt. Änderungen greifen innerhalb von 5 Minuten, weil das Widget-Skript zwischengespeichert wird."

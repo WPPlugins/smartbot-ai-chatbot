@@ -279,3 +279,16 @@ msgstr "También puede incrustar el chatbot en páginas concretas usando:"
 
 msgid "Set \"Show on\" to \"Only via shortcode\" to disable automatic embedding and control placement manually."
 msgstr "Establezca «Mostrar en» en «Solo mediante shortcode» para desactivar la incrustación automática y controlar la ubicación manualmente."
+
+# Idioma de respuesta (1.0.11)
+msgid "Answer Language"
+msgstr "Idioma de respuesta"
+
+msgid "Use the language from my SmartBot account"
+msgstr "Usar el idioma de mi cuenta de SmartBot"
+
+msgid "Automatic (the visitor's language)"
+msgstr "Automático (el idioma del visitante)"
+
+msgid "Which language the chatbot answers in on this site. \"Automatic\" follows the language the visitor writes in. Changes take effect within 5 minutes, because the widget script is cached."
+msgstr "En qué idioma responde el chatbot en esta web. «Automático» sigue el idioma en el que escribe el visitante. Los cambios se aplican en un plazo de 5 minutos, porque el script del widget se guarda en caché."
