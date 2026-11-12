@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       SmartBot — AI Chatbot
- * Plugin URI:        https://studiomeyer.io/store/smartbot-ai
+ * Plugin URI:        https://studiomeyer.io/wordpress-plugins/smartbot-ai-chatbot
  * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.11
+ * Version:           1.0.12
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.11' );
+define( 'SMBOT_VERSION', '1.0.12' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -163,10 +163,6 @@ final class SmartBot_WP {
         $url = admin_url( 'options-general.php?page=smartbot-settings' );
         array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'smartbot-ai-chatbot' ) . '</a>' );
 
-        if ( ! defined( 'SMBOTPRO_VERSION' ) ) {
-            $links[] = '<a href="' . esc_url( 'https://studiomeyer.io/store/smartbot-wp-pro' ) . '" target="_blank" rel="noopener noreferrer" style="color: #c8a97e; font-weight: bold;">' . esc_html__( 'Go Pro', 'smartbot-ai-chatbot' ) . '</a>';
-        }
-
         return $links;
     }
 
@@ -183,19 +179,16 @@ final class SmartBot_WP {
         }
 
         $settings_url = esc_url( admin_url( 'options-general.php?page=smartbot-settings' ) );
-        $pro_url      = esc_url( 'https://studiomeyer.io/store/smartbot-wp-pro' );
 
         $allowed_html = [
-            'a'      => [ 'href' => [], 'target' => [], 'rel' => [] ],
+            'a'      => [ 'href' => [] ],
             'strong' => [],
         ];
 
         $message = sprintf(
-            /* translators: 1: opening settings link tag, 2: closing link tag, 3: opening Pro link tag, 4: closing link tag */
-            __( 'SmartBot is ready! Go to %1$sSettings%2$s to connect your account. Want analytics, custom branding & more? Check out %3$sSmartBot Pro%4$s.', 'smartbot-ai-chatbot' ),
+            /* translators: 1: opening settings link tag, 2: closing link tag */
+            __( 'SmartBot is ready! Go to %1$sSettings%2$s to connect your account.', 'smartbot-ai-chatbot' ),
             '<a href="' . $settings_url . '">',
-            '</a>',
-            '<a href="' . $pro_url . '" target="_blank" rel="noopener noreferrer">',
             '</a>'
         );
 
@@ -581,32 +574,11 @@ final class SmartBot_WP {
                     <li><?php esc_html_e( 'Multi-language support (DE, EN, ES)', 'smartbot-ai-chatbot' ); ?></li>
                 </ul>
                 <p>
-                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-ai' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
+                    <a href="<?php echo esc_url( 'https://studiomeyer.io/wordpress-plugins/smartbot-ai-chatbot' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
                         <?php esc_html_e( 'Learn More', 'smartbot-ai-chatbot' ); ?>
                     </a>
                 </p>
             </div>
-
-            <?php if ( ! defined( 'SMBOTPRO_VERSION' ) ) : ?>
-            <div class="smbot-info-box" style="border-left: 4px solid #c8a97e;">
-                <h3><?php echo esc_html( '⚡ ' . __( 'SmartBot Pro', 'smartbot-ai-chatbot' ) ); ?></h3>
-                <p><?php esc_html_e( 'Unlock powerful features to get more from your chatbot:', 'smartbot-ai-chatbot' ); ?></p>
-                <ul>
-                    <li><strong><?php esc_html_e( 'Analytics Dashboard', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Track conversations, messages, and visitor engagement', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><strong><?php esc_html_e( 'Custom Branding', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Match your brand colors, position, and bot name', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><strong><?php esc_html_e( 'CSV Export', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Download conversation data for analysis', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><strong><?php esc_html_e( 'Priority Support', 'smartbot-ai-chatbot' ); ?></strong> — <?php esc_html_e( 'Direct support from our team', 'smartbot-ai-chatbot' ); ?></li>
-                </ul>
-                <p>
-                    <a href="<?php echo esc_url( 'https://studiomeyer.io/store/smartbot-wp-pro' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background: #c8a97e; border-color: #b8996e;">
-                        <?php
-                        /* translators: price for Pro upgrade */
-                        esc_html_e( 'Upgrade to Pro — €39/year', 'smartbot-ai-chatbot' );
-                        ?>
-                    </a>
-                </p>
-            </div>
-            <?php endif; ?>
 
             <?php if ( ! empty( $settings['tenant_id'] ) ) : ?>
             <div class="smbot-info-box">

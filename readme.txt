@@ -4,7 +4,7 @@ Tags: chatbot, ai chatbot, customer support, live chat, ai assistant
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,15 +40,6 @@ SmartBot is an AI-powered chatbot that learns from your website content and answ
 * Exclude specific pages by ID
 * Show only via `[smartbot]` shortcode
 
-**Want more?**
-
-[SmartBot Pro](https://studiomeyer.io/store/smartbot-wp-pro) adds powerful features:
-
-* 📊 Analytics Dashboard — conversations, messages, visitor stats
-* 🎨 Custom Branding — colors, position, bot name
-* 📥 CSV Export — download conversation data
-* ⚡ Priority Support
-
 = More free plugins by StudioMeyer =
 
 * [AI-Ready WP](https://wordpress.org/plugins/ai-ready-wp/) — make your whole site discoverable by AI agents with agents.json, llms.txt, JSON-LD, and an SEO module.
@@ -79,7 +70,7 @@ No API keys needed. You just need a SmartBot account and your Tenant ID.
 
 = How much does SmartBot cost? =
 
-SmartBot has a free plan with 50 messages per month — no credit card needed. Paid plans with higher message limits are available; see [studiomeyer.io](https://studiomeyer.io) for current pricing.
+SmartBot has a free plan with 50 messages per month, no credit card needed. When the limit is reached, the chat points visitors to your support email until the next month starts.
 
 = Is it GDPR compliant? =
 
@@ -88,10 +79,6 @@ Yes. SmartBot uses no cookies, no tracking pixels, and no third-party analytics.
 = Can I customize the appearance? =
 
 Yes. Colors, position (left/right), bot name, and greeting message can all be customized in your SmartBot dashboard.
-
-= Is there a Pro version? =
-
-Yes! SmartBot Pro adds analytics, custom branding, CSV export, and priority support. Visit studiomeyer.io/store/smartbot-wp-pro for details.
 
 = Does it work with page builders? =
 
@@ -126,6 +113,10 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 3. What SmartBot does — AI answers trained on your content, visitor memory, ticket escalation, GDPR-friendly, and DE/EN/ES support.
 
 == Changelog ==
+
+= 1.0.12 =
+* Removed: Links and notices for SmartBot Pro, which is no longer offered.
+* Changed: "Learn More" on the settings page now opens the SmartBot plugin page on studiomeyer.io.
 
 = 1.0.11 =
 * New: Choose the language your chatbot answers in, per site — 30 languages, or "Automatic" to follow the language each visitor writes in. Settings → SmartBot → Answer Language.
@@ -185,6 +176,9 @@ Create your free account at [smartbot.studiomeyer.io/register](https://smartbot.
 * Admin settings page with connection status
 
 == Upgrade Notice ==
+
+= 1.0.12 =
+Removes the links to SmartBot Pro, which is no longer offered. No action needed.
 
 = 1.0.10 =
 Adds a full German (de_DE) interface translation.
