@@ -1,11 +1,10 @@
 <?php
 /**
- * Plugin Name:       SmartBot — AI Chatbot
+ * Plugin Name:       SmartBot – AI Chatbot & Customer Support (GDPR, no API key)
  * Plugin URI:        https://studiomeyer.io/wordpress-plugins/smartbot-ai-chatbot
- * Description:       Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go.
- * Version:           1.0.12
+ * Description:       AI chatbot that answers visitor questions from your own site content, in 30 languages. Free plan with 50 messages per month, no API key and no cookies.
+ * Version:           1.1.0
  * Requires at least: 6.0
- * Tested up to:      7.1
  * Requires PHP:      8.0
  * Author:            StudioMeyer
  * Author URI:        https://studiomeyer.io
@@ -19,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SMBOT_VERSION', '1.0.12' );
+define( 'SMBOT_VERSION', '1.1.0' );
 define( 'SMBOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMBOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMBOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -28,7 +27,7 @@ define( 'SMBOT_OPTION_KEY', 'smbot_settings' );
  * Antwort-Sprachen des Bots.
  *
  * Muss zur Allowlist im Dienst passen (lib/smartbot/languages.ts). Der Dienst
- * prueft ohnehin selbst und verwirft, was er nicht kennt — diese Liste steuert
+ * prueft ohnehin selbst und verwirft, was er nicht kennt. Diese Liste steuert
  * nur, was hier zur Auswahl steht. Ein Code, der hier fehlt, ist also kein
  * Sicherheitsproblem, sondern nur nicht anwaehlbar.
  *
@@ -97,6 +96,7 @@ final class SmartBot_WP {
     }
 
     private function init_hooks(): void {
+        add_action( 'init', [ $this, 'load_translations' ], 0 );
         add_action( 'admin_menu', [ $this, 'add_admin_menu' ] );
         add_action( 'admin_init', [ $this, 'register_settings' ] );
         add_action( 'admin_init', [ $this, 'add_privacy_policy' ] );
@@ -112,8 +112,21 @@ final class SmartBot_WP {
         // One-time activation notice
         add_action( 'admin_notices', [ $this, 'activation_notice' ] );
 
-        // AJAX handler for inline registration
+        // Account creation from the admin area
         add_action( 'wp_ajax_smbot_register', [ $this, 'ajax_register' ] );
+        add_action( 'wp_ajax_smbot_poll', [ $this, 'ajax_poll' ] );
+        add_action( 'wp_ajax_smbot_cancel', [ $this, 'ajax_cancel' ] );
+    }
+
+    /**
+     * Load the bundled translations on WordPress 6.0 to 6.7. Since 6.8 WordPress
+     * finds them on its own through the "Domain Path" header.
+     */
+    public function load_translations(): void {
+        if ( version_compare( get_bloginfo( 'version' ), '6.8', '<' ) ) {
+            // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- needed before WordPress 6.8, see above.
+            load_plugin_textdomain( 'smartbot-ai-chatbot', false, dirname( SMBOT_PLUGIN_BASENAME ) . '/languages' );
+        }
     }
 
     /**
@@ -124,8 +137,8 @@ final class SmartBot_WP {
             return;
         }
         wp_add_privacy_policy_content(
-            __( 'SmartBot — AI Chatbot', 'smartbot-ai-chatbot' ),
-            wp_kses_post( __( 'This site uses the SmartBot AI chatbot service provided by StudioMeyer (https://studiomeyer.io). When you interact with the chatbot: Your messages are processed by AI (OpenAI API with Zero Data Retention — messages are not stored by OpenAI or used for training). A randomly generated session ID is stored in your browser\'s localStorage (no cookies). Your conversation history is stored on EU servers (Germany) for the duration of your session. No personally identifiable information is collected unless you voluntarily provide it. You can request deletion of your data by contacting the website operator. The chatbot widget is loaded from SmartBot servers. For more information, see the SmartBot Privacy Policy: https://studiomeyer.io/privacy', 'smartbot-ai-chatbot' ) )
+            __( 'SmartBot AI Chatbot', 'smartbot-ai-chatbot' ),
+            wp_kses_post( __( 'This site uses the SmartBot AI chatbot, a service provided by StudioMeyer (https://studiomeyer.io). The chat widget is loaded from SmartBot servers, which receive your IP address as part of that request. The chatbot asks for your consent before you can send the first message. When you write to the chatbot, your messages are sent to SmartBot servers and processed by an AI model through the OpenAI API to create the answer. Email addresses and phone numbers that SmartBot recognizes are shortened first and stored separately, so that the operator of this website can reply to you. We ask OpenAI not to store these requests; by default OpenAI may keep them for up to 30 days to detect abuse. The conversation is stored on servers in Germany until the operator of this website deletes it, so that the operator can read it and the chatbot can continue it on your next visit. For this, a randomly generated visitor ID and your consent are stored in your browser (localStorage). The chatbot sets no cookies. Please do not enter sensitive data into the chat. You can ask the operator of this website to delete your conversations. SmartBot privacy policy: https://studiomeyer.io/privacy', 'smartbot-ai-chatbot' ) )
         );
     }
 
@@ -135,16 +148,60 @@ final class SmartBot_WP {
     public static function get_settings(): array {
         $defaults = [
             'tenant_id'     => '',
-            'display_mode'  => 'all',   // all, pages_only, shortcode_only
+            'display_mode'  => 'all',   // all, shortcode_only
             'exclude_pages'  => '',      // comma-separated page IDs
             'enabled'       => true,
             // Leer = die im SmartBot-Konto eingestellte Sprache gilt.
-            // Sonst ein Sprachcode aus self::LANGUAGES oder 'auto'.
+            // Sonst ein Sprachcode aus SMBOT_LANGUAGES oder 'auto'.
             'language'      => '',
         ];
 
-        $saved = get_option( SMBOT_OPTION_KEY, [] );
-        return wp_parse_args( $saved, $defaults );
+        $settings = wp_parse_args( get_option( SMBOT_OPTION_KEY, [] ), $defaults );
+        // Up to 1.0.12 there was a third mode that did exactly the same as "all".
+        if ( 'pages_only' === $settings['display_mode'] ) {
+            $settings['display_mode'] = 'all';
+        }
+        $settings['tenant_id'] = is_string( $settings['tenant_id'] ) ? SMBOT_Service::clean_tenant_id( $settings['tenant_id'] ) : '';
+        return $settings;
+    }
+
+    /**
+     * What is true about this site right now. Every status text in the admin
+     * area comes from here, so the wizard and the settings page cannot disagree.
+     *
+     * @return string none, invalid, unreachable, disabled or live.
+     */
+    public static function connection_state(): string {
+        $settings = self::get_settings();
+        if ( '' === $settings['tenant_id'] ) {
+            return 'none';
+        }
+        $check = SMBOT_Service::check_tenant( $settings['tenant_id'] );
+        if ( SMBOT_Service::VALID !== $check ) {
+            return SMBOT_Service::INVALID === $check ? 'invalid' : 'unreachable';
+        }
+        return $settings['enabled'] ? 'live' : 'disabled';
+    }
+
+    /**
+     * Language of our own pages for the current admin user.
+     */
+    private static function link_locale(): string {
+        $code = substr( get_user_locale(), 0, 2 );
+        return in_array( $code, [ 'de', 'es' ], true ) ? $code : 'en';
+    }
+
+    public static function portal_url(): string {
+        return 'https://smartbot.studiomeyer.io/' . self::link_locale() . '/dashboard';
+    }
+
+    public static function contact_url(): string {
+        $paths = [ 'de' => 'kontakt', 'en' => 'contact', 'es' => 'contacto' ];
+        return 'https://studiomeyer.io/' . self::link_locale() . '/' . $paths[ self::link_locale() ];
+    }
+
+    public static function product_url(): string {
+        return 'https://studiomeyer.io/' . self::link_locale() . '/wordpress-plugins/smartbot-ai-chatbot';
     }
 
     // ─── Admin Menu ─────────────────────────────────────────
@@ -177,6 +234,12 @@ final class SmartBot_WP {
         if ( ! get_transient( 'smbot_activation_notice' ) ) {
             return;
         }
+        delete_transient( 'smbot_activation_notice' );
+
+        // Reactivated and still connected: there is nothing left to set up.
+        if ( '' !== self::get_settings()['tenant_id'] ) {
+            return;
+        }
 
         $settings_url = esc_url( admin_url( 'options-general.php?page=smartbot-settings' ) );
 
@@ -193,18 +256,13 @@ final class SmartBot_WP {
         );
 
         echo '<div class="notice notice-success is-dismissible"><p>' . wp_kses( $message, $allowed_html ) . '</p></div>';
-
-        delete_transient( 'smbot_activation_notice' );
     }
 
     public function enqueue_admin_assets( string $hook ): void {
-        if ( 'settings_page_smartbot-settings' !== $hook ) {
+        if ( 'settings_page_smartbot-settings' !== $hook && 'admin_page_' . SMBOT_Setup::PAGE !== $hook ) {
             return;
         }
         wp_enqueue_style( 'smbot-admin', SMBOT_PLUGIN_URL . 'admin/css/admin.css', [], SMBOT_VERSION );
-
-        // One-click registration script — external file + wp_localize_script.
-        // No inline heredoc (WordPress.org Plugin Check compliant).
         wp_enqueue_script(
             'smbot-register',
             SMBOT_PLUGIN_URL . 'admin/js/register.js',
@@ -216,63 +274,56 @@ final class SmartBot_WP {
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
             'nonce'   => wp_create_nonce( 'smbot_register' ),
             'i18n'    => [
-                'invalidEmail' => __( 'Please enter a valid email address.', 'smartbot-ai-chatbot' ),
-                'registering'  => __( 'Registering...', 'smartbot-ai-chatbot' ),
-                'created'      => __( 'Account created! Tenant ID filled in — click Save Changes.', 'smartbot-ai-chatbot' ),
-                'existing'     => __( 'Existing account found! Tenant ID filled in — click Save Changes.', 'smartbot-ai-chatbot' ),
-                'failed'       => __( 'Registration failed.', 'smartbot-ai-chatbot' ),
-                'connError'    => __( 'Connection error. Try again.', 'smartbot-ai-chatbot' ),
+                'invalidEmail' => SMBOT_Service::error_text( 'email' ),
+                'registering'  => __( 'Sending...', 'smartbot-ai-chatbot' ),
+                'connected'    => __( 'Confirmed. Connecting your site...', 'smartbot-ai-chatbot' ),
+                'expired'      => SMBOT_Service::error_text( 'expired' ),
+                'unconfirmed'  => SMBOT_Service::error_text( 'unconfirmed' ),
+                'unreachable'  => SMBOT_Service::error_text( 'network' ),
+                'connError'    => __( 'Your WordPress site did not answer. Please check your connection and try again.', 'smartbot-ai-chatbot' ),
                 'buttonLabel'  => __( 'Create Free Account', 'smartbot-ai-chatbot' ),
             ],
         ] );
     }
 
+    // ─── Account creation (AJAX) ────────────────────────────
+
+    private function check_ajax_permission(): void {
+        check_ajax_referer( 'smbot_register' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'You are not allowed to do this.', 'smartbot-ai-chatbot' ) ], 403 );
+        }
+    }
+
     /**
-     * AJAX handler: register SmartBot account from WP Admin.
-     * Calls /api/smartbot/register on the SaaS backend.
+     * Request an account. The service sends a confirmation email; the page then
+     * asks through ajax_poll() until the address is confirmed.
      */
     public function ajax_register(): void {
-        check_ajax_referer( 'smbot_register' );
+        $this->check_ajax_permission();
 
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( [ 'message' => 'Unauthorized' ], 403 );
-        }
-
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in check_ajax_permission().
         $email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-        if ( empty( $email ) || ! is_email( $email ) ) {
-            wp_send_json_error( [ 'message' => 'Valid email required.' ], 400 );
+        if ( ! is_email( $email ) ) {
+            wp_send_json_error( [ 'message' => SMBOT_Service::error_text( 'email' ) ], 400 );
         }
 
-        $domain = wp_parse_url( home_url(), PHP_URL_HOST ) ?? '';
-
-        $response = wp_remote_post( SMBOT_API_BASE . '/api/smartbot/register', [
-            'timeout' => 15,
-            'headers' => [ 'Content-Type' => 'application/json' ],
-            'body'    => wp_json_encode( [
-                'email'        => $email,
-                'domain'       => $domain,
-                'company_name' => get_bloginfo( 'name' ),
-                'locale'       => substr( get_locale(), 0, 2 ),
-            ] ),
-        ] );
-
-        if ( is_wp_error( $response ) ) {
-            wp_send_json_error( [ 'message' => 'Could not reach SmartBot server.' ], 502 );
+        $result = SMBOT_Service::register( $email );
+        if ( 'error' === $result['status'] ) {
+            wp_send_json_error( [ 'message' => $result['message'] ], $result['http'] );
         }
+        wp_send_json_success( [ 'status' => $result['status'] ] );
+    }
 
-        $code = wp_remote_retrieve_response_code( $response );
-        $body = json_decode( wp_remote_retrieve_body( $response ), true );
+    public function ajax_poll(): void {
+        $this->check_ajax_permission();
+        wp_send_json_success( [ 'status' => SMBOT_Service::poll_pending() ] );
+    }
 
-        if ( $code === 200 && ! empty( $body['tenant_id'] ) ) {
-            wp_send_json_success( [
-                'tenant_id'     => sanitize_text_field( $body['tenant_id'] ),
-                'trial_ends_at' => isset( $body['trial_ends_at'] ) ? sanitize_text_field( (string) $body['trial_ends_at'] ) : null,
-                'created'       => ! empty( $body['created'] ),
-            ] );
-        } else {
-            $msg = $body['message'] ?? 'Registration failed. Try again.';
-            wp_send_json_error( [ 'message' => sanitize_text_field( $msg ) ], $code ?: 500 );
-        }
+    public function ajax_cancel(): void {
+        $this->check_ajax_permission();
+        SMBOT_Service::cancel_pending();
+        wp_send_json_success();
     }
 
     // ─── Settings Registration ──────────────────────────────
@@ -287,7 +338,7 @@ final class SmartBot_WP {
             'smbot_connection',
             __( 'Connection', 'smartbot-ai-chatbot' ),
             function () {
-                echo '<p>' . esc_html__( 'Connect your SmartBot account. You can find your Tenant ID in your SmartBot dashboard.', 'smartbot-ai-chatbot' ) . '</p>';
+                echo '<p>' . esc_html__( 'Connect your SmartBot account. You can find your Tenant ID in your SmartBot portal.', 'smartbot-ai-chatbot' ) . '</p>';
             },
             'smartbot-settings'
         );
@@ -344,91 +395,114 @@ final class SmartBot_WP {
     }
 
     public function sanitize_settings( $input ): array {
+        $input        = is_array( $input ) ? $input : [];
         $old_settings = self::get_settings();
-        $clean = [];
-        $clean['tenant_id']    = isset( $input['tenant_id'] ) ? sanitize_text_field( trim( $input['tenant_id'] ) ) : '';
-        $clean['display_mode'] = isset( $input['display_mode'] ) && in_array( $input['display_mode'], [ 'all', 'pages_only', 'shortcode_only' ], true )
-            ? $input['display_mode'] : 'all';
-        $clean['exclude_pages'] = isset( $input['exclude_pages'] ) ? sanitize_text_field( $input['exclude_pages'] ) : '';
+        $clean        = [];
+
+        $clean['tenant_id']    = $this->sanitize_tenant_id(
+            isset( $input['tenant_id'] ) && is_string( $input['tenant_id'] ) ? sanitize_text_field( $input['tenant_id'] ) : '',
+            $old_settings['tenant_id']
+        );
+        $clean['display_mode'] = isset( $input['display_mode'] ) && 'shortcode_only' === $input['display_mode'] ? 'shortcode_only' : 'all';
+        $clean['exclude_pages'] = isset( $input['exclude_pages'] ) && is_string( $input['exclude_pages'] )
+            ? implode( ', ', self::parse_page_ids( $input['exclude_pages'] ) ) : '';
         $clean['enabled']      = ! empty( $input['enabled'] );
 
-        // Sprache: nur ein bekannter Code oder 'auto' — alles andere wird zu ''
+        // Sprache: nur ein bekannter Code oder 'auto', alles andere wird zu ''
         // und heisst damit "die Einstellung im Konto gilt". Bewusst kein
         // Durchreichen: der Wert landet in einer Skript-URL.
-        $language = isset( $input['language'] ) ? sanitize_key( $input['language'] ) : '';
+        $language = isset( $input['language'] ) && is_string( $input['language'] ) ? sanitize_key( $input['language'] ) : '';
         // array_key_exists statt isset: isset() auf einem Konstanten-Ausdruck
         // ist in PHP ein Fatal Error ("Cannot use isset() on the result of an
         // expression"), kein stiller false-Wert.
         $clean['language'] = ( 'auto' === $language || array_key_exists( $language, SMBOT_LANGUAGES ) ) ? $language : '';
 
-        // Clear validation cache when tenant ID changes
-        if ( $clean['tenant_id'] !== $old_settings['tenant_id'] ) {
-            delete_transient( 'smbot_tenant_valid_' . $old_settings['tenant_id'] );
+        return $clean;
+    }
+
+    /**
+     * Accept a Tenant ID only if the service knows it. A typo is reported and
+     * leaves the working connection alone. If the service cannot be reached,
+     * the ID is kept, because nothing speaks against it.
+     */
+    private function sanitize_tenant_id( string $new, string $old ): string {
+        $new = SMBOT_Service::clean_tenant_id( $new );
+        if ( '' === $new ) {
+            return '';
         }
 
-        return $clean;
+        SMBOT_Service::forget_tenant( $new );
+        $state = SMBOT_Service::check_tenant( $new );
+        if ( SMBOT_Service::INVALID === $state ) {
+            $this->settings_error( 'smbot_tenant_invalid', SMBOT_Service::error_text( 'tenant' ), 'error' );
+            return $old;
+        }
+        if ( SMBOT_Service::UNREACHABLE === $state ) {
+            $this->settings_error(
+                'smbot_tenant_unreachable',
+                __( 'Saved, but the SmartBot service cannot be reached right now, so the Tenant ID was not checked.', 'smartbot-ai-chatbot' ),
+                'warning'
+            );
+        }
+        return $new;
+    }
+
+    private function settings_error( string $code, string $message, string $type ): void {
+        // WordPress runs this callback twice when the option is saved for the first time.
+        if ( function_exists( 'add_settings_error' ) && ! in_array( $code, wp_list_pluck( get_settings_errors( SMBOT_OPTION_KEY ), 'code' ), true ) ) {
+            add_settings_error( SMBOT_OPTION_KEY, $code, $message, $type );
+        }
+    }
+
+    /**
+     * Read page IDs from free text. Any separator works, everything that is not
+     * a number is ignored.
+     *
+     * @return int[]
+     */
+    public static function parse_page_ids( string $text ): array {
+        $ids = array_map( 'absint', preg_split( '/[^0-9]+/', $text, -1, PREG_SPLIT_NO_EMPTY ) ?: [] );
+        return array_values( array_unique( array_filter( $ids ) ) );
     }
 
     // ─── Field Renderers ────────────────────────────────────
 
     public function render_tenant_id_field(): void {
-        $settings  = self::get_settings();
-        $raw_value = $settings['tenant_id'];
-        $value     = esc_attr( $raw_value );
-        $status    = '';
-        $valid     = false;
+        $tenant_id = self::get_settings()['tenant_id'];
+        $state     = self::connection_state();
 
-        if ( ! empty( $raw_value ) ) {
-            $valid  = $this->validate_tenant( $raw_value );
-            $status = $valid
-                ? '<span class="smbot-status smbot-status-ok">' . esc_html__( 'Connected', 'smartbot-ai-chatbot' ) . '</span>'
-                : '<span class="smbot-status smbot-status-error">' . esc_html__( 'Invalid Tenant ID', 'smartbot-ai-chatbot' ) . '</span>';
-        }
-
-        $allowed_html = [
-            'span' => [ 'class' => [] ],
-        ];
         printf(
-            '<input type="text" name="%s[tenant_id]" value="%s" class="regular-text" placeholder="cm9z5x2a000001abc123defg" /> %s',
+            '<input type="text" id="smbot-tenant-id" name="%s[tenant_id]" value="%s" class="regular-text" autocomplete="off" spellcheck="false" placeholder="cm9z5x2a000001abc123defg" />',
             esc_attr( SMBOT_OPTION_KEY ),
-            esc_attr( $value ),
-            wp_kses( $status, $allowed_html )
+            esc_attr( $tenant_id )
         );
 
-        // Show inline registration form if no tenant ID is set
-        if ( empty( $raw_value ) ) {
-            $admin_email = get_option( 'admin_email', '' );
-            echo '<div id="smbot-register-form" style="margin-top: 12px; padding: 12px 16px; background: #f0f0f1; border-left: 4px solid #c8a97e; border-radius: 2px;">';
-            echo '<p style="margin: 0 0 8px;"><strong>' . esc_html__( 'No account yet? Create one now:', 'smartbot-ai-chatbot' ) . '</strong></p>';
-            printf(
-                '<input type="email" id="smbot-register-email" value="%s" class="regular-text" placeholder="your@email.com" style="margin-right: 8px;" />',
-                esc_attr( $admin_email )
-            );
-            echo '<button type="button" id="smbot-register-btn" class="button button-primary" style="background: #c8a97e; border-color: #b8996e;">';
-            esc_html_e( 'Create Free Account', 'smartbot-ai-chatbot' );
-            echo '</button>';
-            echo '<p class="description" style="margin-top: 6px;">' . esc_html__( 'Free plan, no credit card needed. Your Tenant ID is filled in automatically.', 'smartbot-ai-chatbot' ) . '</p>';
-            echo '<div id="smbot-register-msg" style="margin-top: 6px;"></div>';
-            echo '</div>';
-        } elseif ( $valid ) {
-            echo '<p class="description">';
-            echo esc_html__( 'Your SmartBot account is linked. Manage it at ', 'smartbot-ai-chatbot' );
-            printf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-                esc_url( 'https://smartbot.studiomeyer.io/dashboard' ),
-                esc_html__( 'smartbot.studiomeyer.io', 'smartbot-ai-chatbot' )
-            );
-            echo '</p>';
-        } else {
-            echo '<p class="description">';
-            echo esc_html__( 'This Tenant ID could not be verified. Double-check it in your ', 'smartbot-ai-chatbot' );
-            printf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-                esc_url( 'https://smartbot.studiomeyer.io/dashboard' ),
-                esc_html__( 'SmartBot dashboard', 'smartbot-ai-chatbot' )
-            );
-            echo '</p>';
+        if ( 'none' === $state ) {
+            SMBOT_Setup::render_account_box();
+            return;
         }
+
+        $badges = [
+            'live'        => [ 'ok', __( 'Connected', 'smartbot-ai-chatbot' ) ],
+            'disabled'    => [ 'ok', __( 'Connected', 'smartbot-ai-chatbot' ) ],
+            'invalid'     => [ 'error', __( 'Unknown Tenant ID', 'smartbot-ai-chatbot' ) ],
+            'unreachable' => [ 'unknown', __( 'Not checked', 'smartbot-ai-chatbot' ) ],
+        ];
+        printf(
+            ' <span class="smbot-status smbot-status-%s">%s</span>',
+            esc_attr( $badges[ $state ][0] ),
+            esc_html( $badges[ $state ][1] )
+        );
+
+        echo '<p class="description">';
+        printf(
+            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+            esc_url( self::portal_url() ),
+            'invalid' === $state
+                ? esc_html__( 'Look up your Tenant ID in the SmartBot portal', 'smartbot-ai-chatbot' )
+                : esc_html__( 'Open the SmartBot portal to read conversations and edit your bot', 'smartbot-ai-chatbot' )
+        );
+        echo '</p>';
     }
 
     public function render_enabled_field(): void {
@@ -444,8 +518,7 @@ final class SmartBot_WP {
     public function render_display_mode_field(): void {
         $settings = self::get_settings();
         $modes = [
-            'all'            => __( 'All pages (global)', 'smartbot-ai-chatbot' ),
-            'pages_only'     => __( 'All pages except excluded (use list below)', 'smartbot-ai-chatbot' ),
+            'all'            => __( 'All pages, except the ones excluded below', 'smartbot-ai-chatbot' ),
             'shortcode_only' => __( 'Only via [smartbot] shortcode', 'smartbot-ai-chatbot' ),
         ];
 
@@ -467,7 +540,7 @@ final class SmartBot_WP {
             esc_attr( SMBOT_OPTION_KEY ),
             esc_attr( $settings['exclude_pages'] )
         );
-        echo '<p class="description">' . esc_html__( 'Comma-separated page/post IDs where the chatbot should NOT appear. Applies to "All pages" and "All pages except excluded" modes.', 'smartbot-ai-chatbot' ) . '</p>';
+        echo '<p class="description">' . esc_html__( 'IDs of pages or posts where the chatbot should not appear, separated by commas.', 'smartbot-ai-chatbot' ) . '</p>';
     }
 
     /**
@@ -517,42 +590,34 @@ final class SmartBot_WP {
             return;
         }
 
-        $settings = self::get_settings();
-        $connected = ! empty( $settings['tenant_id'] ) && $this->validate_tenant( $settings['tenant_id'] );
+        $settings  = self::get_settings();
+        $state     = self::connection_state();
+        $connected = in_array( $state, [ 'live', 'disabled' ], true );
+        $banners   = [
+            'live'        => [ 'smbot-connected', 'dashicons-yes-alt', 'shortcode_only' === $settings['display_mode']
+                ? __( 'SmartBot is connected. It appears on pages where you place the [smartbot] shortcode.', 'smartbot-ai-chatbot' )
+                : __( 'SmartBot is connected and visible on your site.', 'smartbot-ai-chatbot' ) ],
+            'disabled'    => [ 'smbot-paused', 'dashicons-controls-pause', __( 'SmartBot is connected but switched off. Tick "Chatbot Active" below to show it on your site.', 'smartbot-ai-chatbot' ) ],
+            'invalid'     => [ 'smbot-disconnected', 'dashicons-warning', __( 'The SmartBot service does not know this Tenant ID, so the chatbot does not appear.', 'smartbot-ai-chatbot' ) ],
+            'unreachable' => [ 'smbot-paused', 'dashicons-warning', __( 'The SmartBot service cannot be reached right now. Your settings are safe, please reload this page in a few minutes.', 'smartbot-ai-chatbot' ) ],
+            'none'        => [ 'smbot-disconnected', 'dashicons-info-outline', __( 'Not connected yet. Create a free account below or paste your Tenant ID.', 'smartbot-ai-chatbot' ) ],
+        ];
+        [ $class, $icon, $text ] = $banners[ $state ];
 
         ?>
         <div class="wrap">
             <h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 
-            <div class="smbot-status-banner <?php echo esc_attr( $connected ? 'smbot-connected' : 'smbot-disconnected' ); ?>">
-                <?php if ( $connected ) : ?>
-                    <span class="dashicons dashicons-yes-alt"></span>
-                    <?php esc_html_e( 'SmartBot is connected and active.', 'smartbot-ai-chatbot' ); ?>
-                <?php elseif ( ! empty( $settings['tenant_id'] ) ) : ?>
-                    <span class="dashicons dashicons-warning"></span>
-                    <?php esc_html_e( 'Tenant ID is set but could not be verified. Check your connection.', 'smartbot-ai-chatbot' ); ?>
-                <?php else : ?>
-                    <span class="dashicons dashicons-info-outline"></span>
-                    <?php esc_html_e( 'Enter your Tenant ID to connect SmartBot.', 'smartbot-ai-chatbot' ); ?>
-                <?php endif; ?>
+            <div class="smbot-status-banner <?php echo esc_attr( $class ); ?>">
+                <span class="dashicons <?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span>
+                <?php echo esc_html( $text ); ?>
             </div>
 
-            <?php if ( $connected ) : ?>
-            <div class="smbot-embed-preview">
-                <h3><?php esc_html_e( 'Embed Code (for reference)', 'smartbot-ai-chatbot' ); ?></h3>
-                <?php
-                // Die Sprache gehoert mit in die angezeigte URL — sonst zeigt
-                // die Referenz einen Einbettungscode, der sich anders verhaelt
-                // als das, was das Plugin tatsaechlich ausliefert.
-                $preview_url = SMBOT_API_BASE . '/api/smartbot/widget/' . $settings['tenant_id'] . '.js';
-                if ( ! empty( $settings['language'] ) ) {
-                    $preview_url = add_query_arg( 'lang', $settings['language'], $preview_url );
-                }
-                ?>
-                <code>&lt;script src="<?php echo esc_url( $preview_url ); ?>"&gt;&lt;/script&gt;</code>
-                <p class="description"><?php esc_html_e( 'This plugin handles embedding automatically — no manual code needed.', 'smartbot-ai-chatbot' ); ?></p>
-            </div>
-            <?php endif; ?>
+            <?php
+            if ( $connected ) {
+                $this->render_plan_box( $settings['tenant_id'] );
+            }
+            ?>
 
             <form method="post" action="options.php">
                 <?php
@@ -563,33 +628,75 @@ final class SmartBot_WP {
             </form>
 
             <div class="smbot-info-box">
-                <h3><?php esc_html_e( 'What is SmartBot?', 'smartbot-ai-chatbot' ); ?></h3>
-                <p><?php esc_html_e( 'SmartBot is an AI-powered chatbot that learns from your website content and answers visitor questions 24/7. Features include:', 'smartbot-ai-chatbot' ); ?></p>
+                <h2><?php esc_html_e( 'What SmartBot does', 'smartbot-ai-chatbot' ); ?></h2>
                 <ul>
-                    <li><?php esc_html_e( 'AI-powered responses based on your site content', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><?php esc_html_e( 'Visitor memory across sessions', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><?php esc_html_e( 'Support ticket escalation', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><?php esc_html_e( 'GDPR-compliant, no cookies required', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><?php esc_html_e( 'Custom branding and colors', 'smartbot-ai-chatbot' ); ?></li>
-                    <li><?php esc_html_e( 'Multi-language support (DE, EN, ES)', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><?php esc_html_e( 'Reads your public pages and answers visitor questions from them', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><?php esc_html_e( 'Answers in 30 languages, fixed or in the language of the visitor', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><?php esc_html_e( 'Recognizes returning visitors', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><?php esc_html_e( 'Opens a support ticket and sends you an email when a visitor needs a person', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><?php esc_html_e( 'Sets no cookies', 'smartbot-ai-chatbot' ); ?></li>
+                    <li><?php esc_html_e( 'Uses your name, color and position for the chat window', 'smartbot-ai-chatbot' ); ?></li>
                 </ul>
                 <p>
-                    <a href="<?php echo esc_url( 'https://studiomeyer.io/wordpress-plugins/smartbot-ai-chatbot' ); ?>" target="_blank" rel="noopener noreferrer" class="button">
+                    <a href="<?php echo esc_url( self::product_url() ); ?>" target="_blank" rel="noopener noreferrer" class="button">
                         <?php esc_html_e( 'Learn More', 'smartbot-ai-chatbot' ); ?>
                     </a>
                 </p>
+                <p class="description">
+                    <?php esc_html_e( 'Would you rather have the bot set up for you, or connected to your own tools? StudioMeyer does that as a service.', 'smartbot-ai-chatbot' ); ?>
+                    <a href="<?php echo esc_url( self::contact_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Contact us', 'smartbot-ai-chatbot' ); ?></a>
+                </p>
             </div>
 
-            <?php if ( ! empty( $settings['tenant_id'] ) ) : ?>
+            <?php if ( $connected ) : ?>
             <div class="smbot-info-box">
-                <h3><?php esc_html_e( 'Shortcode Usage', 'smartbot-ai-chatbot' ); ?></h3>
-                <p><?php esc_html_e( 'You can also embed the chatbot on specific pages using:', 'smartbot-ai-chatbot' ); ?></p>
+                <h2><?php esc_html_e( 'Shortcode', 'smartbot-ai-chatbot' ); ?></h2>
+                <p><?php esc_html_e( 'To show the chatbot on selected pages only, set "Show on" to the shortcode option and place this on those pages:', 'smartbot-ai-chatbot' ); ?></p>
                 <code>[smartbot]</code>
-                <p class="description"><?php esc_html_e( 'Set "Show on" to "Only via shortcode" to disable automatic embedding and control placement manually.', 'smartbot-ai-chatbot' ); ?></p>
             </div>
             <?php endif; ?>
         </div>
         <?php
+    }
+
+    /**
+     * Free plan and monthly limit. The exact count is only visible in the
+     * portal, because the Tenant ID alone is public and must not reveal it.
+     */
+    private function render_plan_box( string $tenant_id ): void {
+        $plan = SMBOT_Service::plan_status( $tenant_id );
+        if ( null === $plan || 'free' !== $plan['plan'] || $plan['limit'] < 1 ) {
+            return;
+        }
+        $timestamp = '' !== $plan['resets_on'] ? strtotime( $plan['resets_on'] . ' 12:00:00 UTC' ) : false;
+        $date      = $timestamp ? wp_date( get_option( 'date_format' ), $timestamp, new DateTimeZone( 'UTC' ) ) : '';
+
+        echo '<div class="smbot-plan-box' . ( $plan['limit_reached'] ? ' smbot-plan-reached' : '' ) . '">';
+        echo '<strong>' . esc_html( sprintf(
+            /* translators: %s: number of messages per month */
+            _n( 'Free plan: %s message per month.', 'Free plan: %s messages per month.', $plan['limit'], 'smartbot-ai-chatbot' ),
+            number_format_i18n( $plan['limit'] )
+        ) ) . '</strong> ';
+        if ( $plan['limit_reached'] ) {
+            echo esc_html( '' !== $date
+                /* translators: %s: date */
+                ? sprintf( __( 'The limit for this month is used up. The chat points visitors to your support email until %s.', 'smartbot-ai-chatbot' ), $date )
+                : __( 'The limit for this month is used up. The chat points visitors to your support email until next month.', 'smartbot-ai-chatbot' )
+            );
+            printf(
+                ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+                esc_url( self::contact_url() ),
+                esc_html__( 'Need more? Contact us', 'smartbot-ai-chatbot' )
+            );
+        } else {
+            esc_html_e( 'The limit is not reached this month.', 'smartbot-ai-chatbot' );
+            printf(
+                ' <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+                esc_url( self::portal_url() ),
+                esc_html__( 'See the exact count in the portal', 'smartbot-ai-chatbot' )
+            );
+        }
+        echo '</div>';
     }
 
     // ─── Frontend Widget Injection ──────────────────────────
@@ -615,19 +722,25 @@ final class SmartBot_WP {
             return; // Widget only loads via shortcode
         }
 
-        // Check excluded pages
-        if ( in_array( $settings['display_mode'], [ 'all', 'pages_only' ], true ) && ! empty( $settings['exclude_pages'] ) ) {
-            $excluded = array_map( 'intval', array_filter( explode( ',', $settings['exclude_pages'] ) ) );
-            if ( in_array( get_the_ID(), $excluded, true ) ) {
-                return;
-            }
+        if ( in_array( $this->current_page_id(), self::parse_page_ids( (string) $settings['exclude_pages'] ), true ) ) {
+            return;
         }
 
         $this->output_script_tag( $settings['tenant_id'] );
     }
 
     /**
-     * Shortcode handler — allows embedding on specific pages.
+     * ID of the page the visitor is on, 0 for archives, search and 404.
+     *
+     * Not get_the_ID(): in the footer that is the last post of whatever loop ran
+     * before, so excluding one post also hid the chatbot on the blog page.
+     */
+    private function current_page_id(): int {
+        return is_singular() || is_home() ? (int) get_queried_object_id() : 0;
+    }
+
+    /**
+     * Shortcode handler, for embedding on selected pages.
      */
     public function shortcode_handler( $atts ): string {
         $settings = self::get_settings();
@@ -643,9 +756,8 @@ final class SmartBot_WP {
      * Enqueue the SmartBot widget script.
      */
     private function output_script_tag( string $tenant_id ): void {
-        // Sanitize tenant ID (CUID format)
-        $tenant_id = preg_replace( '/[^a-z0-9]/', '', strtolower( $tenant_id ) );
-        if ( empty( $tenant_id ) ) {
+        // The ID becomes part of a script address, so nothing else may get there.
+        if ( ! SMBOT_Service::is_tenant_format( $tenant_id ) ) {
             return;
         }
 
@@ -663,40 +775,10 @@ final class SmartBot_WP {
         wp_enqueue_script( 'smbot-widget', $script_url, [], SMBOT_VERSION, [ 'strategy' => 'defer', 'in_footer' => true ] );
     }
 
-    // ─── Tenant Validation ──────────────────────────────────
-
-    /**
-     * Validate that a tenant ID exists and is active.
-     */
-    private function validate_tenant( string $tenant_id ): bool {
-        // Basic format check (CUID)
-        if ( ! preg_match( '/^[a-z0-9]{20,30}$/', $tenant_id ) ) {
-            return false;
-        }
-
-        // Check transient cache
-        $cache_key = 'smbot_tenant_valid_' . $tenant_id;
-        $cached    = get_transient( $cache_key );
-        if ( false !== $cached ) {
-            return (bool) $cached;
-        }
-
-        // Verify against SmartBot API
-        $response = wp_remote_get( SMBOT_API_BASE . '/api/smartbot/widget/' . $tenant_id . '.js', [
-            'timeout' => 5,
-            'headers' => [ 'Accept' => 'application/javascript' ],
-        ] );
-
-        $valid = ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response );
-
-        // Cache for 1 hour
-        set_transient( $cache_key, $valid ? 1 : 0, HOUR_IN_SECONDS );
-
-        return $valid;
-    }
 }
 
-// Setup wizard + review notice.
+// Service requests, setup wizard and review notice.
+require_once SMBOT_PLUGIN_DIR . 'includes/class-smbot-service.php';
 require_once SMBOT_PLUGIN_DIR . 'includes/class-smbot-setup.php';
 SMBOT_Setup::init();
 

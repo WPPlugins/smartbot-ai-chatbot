@@ -1,62 +1,128 @@
 /**
- * SmartBot — one-click registration from the settings page.
+ * SmartBot: account creation from the admin area.
  *
- * Configuration (ajaxUrl, nonce, i18n strings) is provided via
- * wp_localize_script as the global `smbotRegister`. No inline/heredoc
- * scripting — WordPress.org compliant.
+ * Settings page: requests the account and shows the "check your inbox" state.
+ * Settings page and wizard: while that state is visible, asks every few seconds
+ * whether the email address has been confirmed, then moves on.
  *
- * All status messages are rendered with jQuery .text() (never .html() on
- * server-sourced strings) so a server response can never inject markup.
+ * Configuration (ajaxUrl, nonce, i18n strings) comes from wp_localize_script as
+ * the global `smbotRegister`. Messages are only ever written with .text(), so a
+ * server response can never inject markup.
  */
 ( function ( $ ) {
-	var i18n = ( window.smbotRegister && smbotRegister.i18n ) || {};
+	var config = window.smbotRegister || {};
+	var i18n = config.i18n || {};
 
-	function t( key, fallback ) {
-		return i18n[ key ] || fallback;
+	var POLL_INTERVAL = 5000;
+	var MAX_POLLS = 180; // 15 minutes with the page in view.
+
+	function showMessage( text, isError ) {
+		$( '.smbot-message' ).toggleClass( 'smbot-message-error', !! isError ).text( text || '' );
 	}
 
-	function showMsg( color, text ) {
-		$( '#smbot-register-msg' ).empty().append(
-			$( '<span>' ).css( 'color', color ).text( text )
-		);
+	function request( action, data ) {
+		return $.post( config.ajaxUrl, $.extend( { action: action, _wpnonce: config.nonce }, data ) );
+	}
+
+	/** The server explains what went wrong, also with a 4xx or 5xx status. */
+	function messageFrom( xhr ) {
+		var body = xhr && xhr.responseJSON;
+		return ( body && body.data && body.data.message ) || i18n.connError;
+	}
+
+	function goOn() {
+		showMessage( i18n.connected );
+		window.location.assign( $( '#smbot-waiting' ).data( 'next' ) || window.location.href );
+	}
+
+	function handleStatus( response, asked ) {
+		var status = response && response.success && response.data ? response.data.status : '';
+		if ( 'connected' === status ) {
+			goOn();
+			return true;
+		}
+		if ( 'expired' === status ) {
+			showMessage( i18n.expired, true );
+			return true;
+		}
+		if ( asked ) {
+			showMessage( 'pending' === status ? i18n.unconfirmed : i18n.unreachable, true );
+		}
+		return false;
+	}
+
+	function startPolling() {
+		var polls = 0;
+		var timer = window.setInterval( function () {
+			if ( document.hidden ) {
+				return;
+			}
+			polls++;
+			if ( polls > MAX_POLLS ) {
+				window.clearInterval( timer );
+				return;
+			}
+			request( 'smbot_poll' ).done( function ( response ) {
+				if ( handleStatus( response, false ) ) {
+					window.clearInterval( timer );
+				}
+			} );
+		}, POLL_INTERVAL );
 	}
 
 	$( function () {
-		$( '#smbot-register-btn' ).on( 'click', function ( e ) {
-			e.preventDefault();
+		var registerButton = $( '#smbot-register-btn' );
+		var emailField = $( '#smbot-register-email' );
 
-			var btn = $( this );
-			var email = $( '#smbot-register-email' ).val().trim();
-
+		function register() {
+			var email = String( emailField.val() || '' ).trim();
 			if ( ! /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test( email ) ) {
-				showMsg( '#d63638', t( 'invalidEmail', 'Please enter a valid email address.' ) );
+				showMessage( i18n.invalidEmail, true );
 				return;
 			}
+			registerButton.prop( 'disabled', true ).text( i18n.registering );
+			showMessage( '' );
+			request( 'smbot_register', { email: email } )
+				.done( function () {
+					window.location.reload();
+				} )
+				.fail( function ( xhr ) {
+					showMessage( messageFrom( xhr ), true );
+					registerButton.prop( 'disabled', false ).text( i18n.buttonLabel );
+				} );
+		}
 
-			btn.prop( 'disabled', true ).text( t( 'registering', 'Registering...' ) );
-			$( '#smbot-register-msg' ).empty();
+		registerButton.on( 'click', register );
+		// The field sits inside the settings form: Enter must not save that form.
+		emailField.on( 'keydown', function ( event ) {
+			if ( 'Enter' === event.key ) {
+				event.preventDefault();
+				register();
+			}
+		} );
 
-			$.post( smbotRegister.ajaxUrl, {
-				action: 'smbot_register',
-				_wpnonce: smbotRegister.nonce,
-				email: email
-			}, function ( res ) {
-				if ( res.success && res.data && res.data.tenant_id ) {
-					$( 'input[name="smbot_settings[tenant_id]"]' ).val( res.data.tenant_id );
-					var msg = res.data.created
-						? t( 'created', 'Account created! Tenant ID filled in — click Save Changes.' )
-						: t( 'existing', 'Existing account found! Tenant ID filled in — click Save Changes.' );
-					showMsg( '#00a32a', msg );
-					$( '#smbot-register-form' ).slideUp( 300 );
-				} else {
-					var errMsg = ( res.data && res.data.message ) ? res.data.message : t( 'failed', 'Registration failed.' );
-					showMsg( '#d63638', errMsg );
-					btn.prop( 'disabled', false ).text( t( 'buttonLabel', 'Create Free Account' ) );
-				}
-			} ).fail( function () {
-				showMsg( '#d63638', t( 'connError', 'Connection error. Try again.' ) );
-				btn.prop( 'disabled', false ).text( t( 'buttonLabel', 'Create Free Account' ) );
+		$( '#smbot-check-btn' ).on( 'click', function () {
+			var button = $( this ).prop( 'disabled', true );
+			request( 'smbot_poll' )
+				.done( function ( response ) {
+					handleStatus( response, true );
+				} )
+				.fail( function ( xhr ) {
+					showMessage( messageFrom( xhr ), true );
+				} )
+				.always( function () {
+					button.prop( 'disabled', false );
+				} );
+		} );
+
+		$( '#smbot-cancel-btn' ).on( 'click', function () {
+			request( 'smbot_cancel' ).always( function () {
+				window.location.reload();
 			} );
 		} );
+
+		if ( $( '#smbot-waiting' ).length ) {
+			startPolling();
+		}
 	} );
 }( jQuery ) );

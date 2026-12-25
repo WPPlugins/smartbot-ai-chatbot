@@ -1,4 +1,4 @@
-/* SmartBot WP Admin Styles */
+/* SmartBot admin styles: settings page and setup wizard. */
 
 .smbot-status-banner {
     padding: 12px 16px;
@@ -9,12 +9,12 @@
     gap: 8px;
     font-size: 14px;
     font-weight: 500;
+    max-width: 800px;
+    box-sizing: border-box;
 }
 
 .smbot-status-banner .dashicons {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
+    flex: none;
 }
 
 .smbot-connected {
@@ -23,9 +23,15 @@
     border-left: 4px solid #28a745;
 }
 
+.smbot-paused {
+    background: #f0f0f1;
+    color: #2c3338;
+    border-left: 4px solid #787c82;
+}
+
 .smbot-disconnected {
     background: #fff3cd;
-    color: #856404;
+    color: #664d03;
     border-left: 4px solid #ffc107;
 }
 
@@ -49,39 +55,43 @@
     color: #721c24;
 }
 
-.smbot-embed-preview {
+.smbot-status-unknown {
     background: #f0f0f1;
-    padding: 16px 20px;
-    border-radius: 6px;
-    margin: 16px 0;
+    color: #2c3338;
 }
 
-.smbot-embed-preview h3 {
-    margin-top: 0;
-    font-size: 14px;
-}
-
-.smbot-embed-preview code {
-    display: block;
-    padding: 10px 14px;
-    background: #1d2327;
-    color: #50c878;
-    border-radius: 4px;
-    font-size: 13px;
-    word-break: break-all;
-}
-
-.smbot-info-box {
+.smbot-plan-box,
+.smbot-info-box,
+.smbot-account-box {
     background: #fff;
     border: 1px solid #c3c4c7;
     border-radius: 6px;
     padding: 16px 20px;
-    margin: 20px 0;
+    margin: 16px 0;
+    max-width: 800px;
+    box-sizing: border-box;
 }
 
-.smbot-info-box h3 {
+.smbot-plan-box {
+    padding: 12px 16px;
+}
+
+.smbot-plan-reached {
+    border-left: 4px solid #dba617;
+}
+
+.smbot-account-box {
+    max-width: 560px;
+}
+
+.smbot-account-box > :first-child,
+.smbot-waiting > :first-child {
     margin-top: 0;
-    color: #1d2327;
+}
+
+.smbot-info-box h2 {
+    margin-top: 0;
+    font-size: 1.1em;
 }
 
 .smbot-info-box ul {
@@ -89,14 +99,147 @@
     margin-left: 20px;
 }
 
-.smbot-info-box ul li {
-    margin-bottom: 4px;
-}
-
 .smbot-info-box code {
     display: inline-block;
     padding: 4px 12px;
-    background: #f0f0f1;
-    border-radius: 4px;
-    font-size: 13px;
+}
+
+.smbot-message:empty {
+    display: none;
+}
+
+.smbot-message {
+    font-weight: 600;
+    color: #155724;
+}
+
+.smbot-message-error {
+    color: #b32d2e;
+}
+
+/* Setup wizard */
+
+.smbot-setup {
+    max-width: 640px;
+    margin: 40px auto;
+}
+
+.smbot-setup-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 32px 40px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.smbot-setup .smbot-setup-title {
+    margin: 0 0 20px;
+    padding: 0;
+    font-size: 24px;
+}
+
+.smbot-steps {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+}
+
+.smbot-steps li {
+    flex: 1;
+    font-size: 12px;
+    color: #646970;
+    border-top: 3px solid #dcdcde;
+    padding-top: 8px;
+}
+
+.smbot-steps li.active {
+    color: #1d2327;
+    border-top-color: #c8a97e;
+    font-weight: 600;
+}
+
+.smbot-steps li.done {
+    border-top-color: #c8a97e;
+}
+
+.smbot-steps li span {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #646970;
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    margin-right: 6px;
+}
+
+.smbot-steps li.active span,
+.smbot-steps li.done span {
+    background: #7d5f33;
+}
+
+.smbot-lead {
+    font-size: 15px;
+    color: #3c434a;
+}
+
+.smbot-bullets {
+    margin: 16px 0 24px;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.smbot-form {
+    margin: 16px 0;
+}
+
+.smbot-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.smbot-radio {
+    display: block;
+    margin: 10px 0;
+    padding: 12px 14px;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.smbot-details {
+    margin-top: 20px;
+    border-top: 1px solid #f0f0f1;
+    padding-top: 12px;
+}
+
+.smbot-details summary {
+    cursor: pointer;
+    color: #2271b1;
+}
+
+.smbot-inline-forms .button,
+.smbot-actions .button {
+    margin: 0 8px 8px 0;
+}
+
+@media (max-width: 600px) {
+    .smbot-setup {
+        margin: 16px 10px 16px 0;
+    }
+
+    .smbot-setup-card {
+        padding: 20px;
+    }
+
+    .smbot-setup .regular-text,
+    .smbot-account-box .regular-text {
+        width: 100%;
+        max-width: 100%;
+    }
 }

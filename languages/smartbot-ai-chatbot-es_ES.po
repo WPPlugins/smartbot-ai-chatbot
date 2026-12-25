@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartBot — AI Chatbot 1.0.7\n"
+"Project-Id-Version: SmartBot – AI Chatbot & Customer Support (GDPR, no API key) 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartbot-ai-chatbot\n"
 "Last-Translator: StudioMeyer <hello@studiomeyer.io>\n"
 "Language-Team: Spanish\n"
@@ -8,366 +8,465 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-13T17:56:43+00:00\n"
-"PO-Revision-Date: 2026-07-17 12:00+0200\n"
+"PO-Revision-Date: 2026-12-24 18:00+0100\n"
 "Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: smartbot-ai-chatbot\n"
 
-#. Plugin Name of the plugin
-#: smartbot-wp.php
-#: smartbot-wp.php:127
-msgid "SmartBot — AI Chatbot"
-msgstr "SmartBot — Chatbot con IA"
-
-#. Description of the plugin
-#: smartbot-wp.php
-msgid "Add an AI-powered chatbot to your WordPress site. Powered by SmartBot SaaS — no API keys needed, just connect your account and go."
-msgstr "Añada un chatbot con IA a su sitio de WordPress. Funciona con SmartBot SaaS: sin necesidad de claves de API, solo conecte su cuenta y listo."
-
-#: includes/class-smbot-setup.php:68
-#: includes/class-smbot-setup.php:69
-#: includes/class-smbot-setup.php:253
+#: includes/class-smbot-setup.php:71
+#: includes/class-smbot-setup.php:72
+#: includes/class-smbot-setup.php:252
 msgid "SmartBot Setup"
 msgstr "Configuración de SmartBot"
 
-#: includes/class-smbot-setup.php:248
+#: includes/class-smbot-setup.php:247
 msgid "Welcome"
 msgstr "Bienvenido"
 
-#: includes/class-smbot-setup.php:249
-#: includes/class-smbot-setup.php:301
+#: includes/class-smbot-setup.php:248
+#: includes/class-smbot-setup.php:306
+#: includes/class-smbot-setup.php:399
 msgid "Connect"
 msgstr "Conectar"
 
-#: includes/class-smbot-setup.php:250
+#: includes/class-smbot-setup.php:249
 msgid "Display"
 msgstr "Visualización"
 
-#: includes/class-smbot-setup.php:251
+#: includes/class-smbot-setup.php:250
 msgid "Done"
 msgstr "Listo"
 
-#: includes/class-smbot-setup.php:267
-msgid "Add an AI chatbot that answers your visitors 24/7. This takes about a minute — no code, no API keys."
-msgstr "Añada un chatbot con IA que responde a sus visitantes 24/7. Esto lleva alrededor de un minuto: sin código, sin claves de API."
+#: includes/class-smbot-setup.php:268
+msgid "Answers questions from your own site content"
+msgstr "Responde preguntas a partir del contenido de tu propia web"
 
 #: includes/class-smbot-setup.php:269
-msgid "Answers questions from your own site content"
-msgstr "Responde preguntas a partir del contenido de su propio sitio"
-
-#: includes/class-smbot-setup.php:270
 msgid "Free plan: 50 messages per month, no credit card"
 msgstr "Plan gratuito: 50 mensajes al mes, sin tarjeta de crédito"
 
-#: includes/class-smbot-setup.php:271
+#: includes/class-smbot-setup.php:270
 msgid "GDPR-friendly, no cookies"
 msgstr "Compatible con el RGPD, sin cookies"
 
-#: includes/class-smbot-setup.php:273
+#: includes/class-smbot-setup.php:272
 msgid "Get Started"
 msgstr "Empezar"
 
-#: includes/class-smbot-setup.php:281
+#: includes/class-smbot-setup.php:285
 msgid "Connect your SmartBot account. No account yet? Create a free one right here."
-msgstr "Conecte su cuenta de SmartBot. ¿Aún no tiene cuenta? Cree una gratis aquí mismo."
+msgstr "Conecta tu cuenta de SmartBot. ¿Aún no tienes cuenta? Crea una gratis aquí mismo."
 
-#: includes/class-smbot-setup.php:288
+#: includes/class-smbot-setup.php:292
+#: includes/class-smbot-setup.php:358
 msgid "Your email"
-msgstr "Su correo electrónico"
+msgstr "Tu correo electrónico"
 
-#: includes/class-smbot-setup.php:290
-#: smartbot-wp.php:225
-#: smartbot-wp.php:408
+#: includes/class-smbot-setup.php:294
+#: includes/class-smbot-setup.php:360
+#: smartbot-wp.php:284
 msgid "Create Free Account"
 msgstr "Crear cuenta gratuita"
 
-#: includes/class-smbot-setup.php:291
-#: smartbot-wp.php:410
-msgid "Free plan, no credit card needed. Your Tenant ID is filled in automatically."
-msgstr "Plan gratuito, sin necesidad de tarjeta de crédito. Su Tenant ID se rellena automáticamente."
-
-#: includes/class-smbot-setup.php:295
+#: includes/class-smbot-setup.php:299
 msgid "I already have a Tenant ID"
 msgstr "Ya tengo un Tenant ID"
 
-#: includes/class-smbot-setup.php:308
+#: includes/class-smbot-setup.php:369
 msgid "Where should the chatbot appear?"
 msgstr "¿Dónde debe aparecer el chatbot?"
 
-#: includes/class-smbot-setup.php:312
+#: includes/class-smbot-setup.php:373
 msgid "On every page (recommended)"
 msgstr "En todas las páginas (recomendado)"
 
-#: includes/class-smbot-setup.php:313
+#: includes/class-smbot-setup.php:374
 msgid "Only where I place the [smartbot] shortcode"
 msgstr "Solo donde coloque el shortcode [smartbot]"
 
-#: includes/class-smbot-setup.php:314
+#: includes/class-smbot-setup.php:375
 msgid "Continue"
 msgstr "Continuar"
 
-#: includes/class-smbot-setup.php:326
-msgid "Your SmartBot is live! It now answers visitors on your site."
-msgstr "¡Su SmartBot está activo! Ahora responde a los visitantes de su sitio."
-
-#: includes/class-smbot-setup.php:327
-msgid "Almost there — add your Tenant ID on the settings page to go live."
-msgstr "Casi listo: añada su Tenant ID en la página de ajustes para activarlo."
-
-#: includes/class-smbot-setup.php:331
+#: includes/class-smbot-setup.php:401
 msgid "View your site"
-msgstr "Ver su sitio"
+msgstr "Ver tu web"
 
-#: includes/class-smbot-setup.php:332
+#: includes/class-smbot-setup.php:404
 msgid "Open settings"
 msgstr "Abrir ajustes"
 
-#: includes/class-smbot-setup.php:343
-#: smartbot-wp.php:219
+#: includes/class-smbot-service.php:278
 msgid "Please enter a valid email address."
-msgstr "Introduzca una dirección de correo electrónico válida."
+msgstr "Introduce una dirección de correo electrónico válida."
 
-#: includes/class-smbot-setup.php:344
-msgid "Please enter your Tenant ID."
-msgstr "Introduzca su Tenant ID."
-
-#: includes/class-smbot-setup.php:345
-msgid "Could not reach the SmartBot server. Please try again."
-msgstr "No se ha podido conectar con el servidor de SmartBot. Inténtelo de nuevo."
-
-#: includes/class-smbot-setup.php:346
-msgid "Account creation failed. Please try again or paste an existing Tenant ID."
-msgstr "No se ha podido crear la cuenta. Inténtelo de nuevo o pegue un Tenant ID existente."
-
-#: includes/class-smbot-setup.php:374
-msgid "Enjoying SmartBot? A quick review on WordPress.org would really help us — it takes a minute."
-msgstr "¿Le gusta SmartBot? Una breve reseña en WordPress.org nos ayudaría mucho: solo cuesta un minuto."
-
-#: includes/class-smbot-setup.php:375
+#: includes/class-smbot-setup.php:439
 msgid "Leave a review"
 msgstr "Escribir una reseña"
 
-#: includes/class-smbot-setup.php:376
+#: includes/class-smbot-setup.php:440
 msgid "No thanks"
 msgstr "No, gracias"
 
-#: smartbot-wp.php:128
-msgid "This site uses the SmartBot AI chatbot service provided by StudioMeyer (https://studiomeyer.io). When you interact with the chatbot: Your messages are processed by AI (OpenAI API with Zero Data Retention — messages are not stored by OpenAI or used for training). A randomly generated session ID is stored in your browser's localStorage (no cookies). Your conversation history is stored on EU servers (Germany) for the duration of your session. No personally identifiable information is collected unless you voluntarily provide it. You can request deletion of your data by contacting the website operator. The chatbot widget is loaded from SmartBot servers. For more information, see the SmartBot Privacy Policy: https://studiomeyer.io/privacy"
-msgstr "Este sitio utiliza el servicio de chatbot con IA SmartBot proporcionado por StudioMeyer (https://studiomeyer.io). Cuando interactúa con el chatbot: sus mensajes son procesados por IA (API de OpenAI con Zero Data Retention: OpenAI no almacena los mensajes ni los utiliza para entrenamiento). Se almacena un ID de sesión generado aleatoriamente en el localStorage de su navegador (sin cookies). Su historial de conversación se almacena en servidores de la UE (Alemania) mientras dura su sesión. No se recopila ninguna información de identificación personal salvo que la facilite voluntariamente. Puede solicitar la eliminación de sus datos poniéndose en contacto con el operador del sitio web. El widget del chatbot se carga desde los servidores de SmartBot. Para más información, consulte la Política de Privacidad de SmartBot: https://studiomeyer.io/privacy"
-
-#: smartbot-wp.php:154
+#: smartbot-wp.php:211
 msgid "SmartBot Settings"
 msgstr "Ajustes de SmartBot"
 
-#: smartbot-wp.php:164
+#: smartbot-wp.php:221
 msgid "Settings"
 msgstr "Ajustes"
 
-#: smartbot-wp.php:220
-msgid "Registering..."
-msgstr "Registrando…"
-
-#: smartbot-wp.php:221
-msgid "Account created! Tenant ID filled in — click Save Changes."
-msgstr "¡Cuenta creada! Tenant ID rellenado: haga clic en Guardar cambios."
-
-#: smartbot-wp.php:222
-msgid "Existing account found! Tenant ID filled in — click Save Changes."
-msgstr "¡Cuenta existente encontrada! Tenant ID rellenado: haga clic en Guardar cambios."
-
-#: smartbot-wp.php:223
-msgid "Registration failed."
-msgstr "El registro ha fallado."
-
-#: smartbot-wp.php:224
-msgid "Connection error. Try again."
-msgstr "Error de conexión. Inténtelo de nuevo."
-
-#: smartbot-wp.php:288
+#: smartbot-wp.php:339
 msgid "Connection"
 msgstr "Conexión"
 
-#: smartbot-wp.php:290
-msgid "Connect your SmartBot account. You can find your Tenant ID in your SmartBot dashboard."
-msgstr "Conecte su cuenta de SmartBot. Puede encontrar su Tenant ID en el panel de SmartBot."
-
-#: smartbot-wp.php:297
+#: includes/class-smbot-setup.php:304
+#: smartbot-wp.php:348
 msgid "Tenant ID"
 msgstr "Tenant ID"
 
-#: smartbot-wp.php:306
+#: smartbot-wp.php:357
 msgid "Display Settings"
 msgstr "Ajustes de visualización"
 
-#: smartbot-wp.php:308
+#: smartbot-wp.php:359
 msgid "Control where and how the chatbot appears on your site."
-msgstr "Controle dónde y cómo aparece el chatbot en su sitio."
+msgstr "Controla dónde y cómo aparece el chatbot en tu web."
 
-#: smartbot-wp.php:315
+#: smartbot-wp.php:366
 msgid "Chatbot Active"
 msgstr "Chatbot activo"
 
-#: smartbot-wp.php:323
+#: smartbot-wp.php:374
 msgid "Show on"
 msgstr "Mostrar en"
 
-#: smartbot-wp.php:331
+#: smartbot-wp.php:382
 msgid "Exclude Pages"
 msgstr "Excluir páginas"
 
-#: smartbot-wp.php:384
+#: smartbot-wp.php:486
+#: smartbot-wp.php:487
 msgid "Connected"
 msgstr "Conectado"
 
-#: smartbot-wp.php:385
-msgid "Invalid Tenant ID"
-msgstr "Tenant ID no válido"
-
-#: smartbot-wp.php:402
-msgid "No account yet? Create one now:"
-msgstr "¿Aún no tiene cuenta? Cree una ahora:"
-
-#: smartbot-wp.php:415
-msgid "Your SmartBot account is linked. Manage it at "
-msgstr "Su cuenta de SmartBot está vinculada. Gestiónela en "
-
-#: smartbot-wp.php:424
-msgid "This Tenant ID could not be verified. Double-check it in your "
-msgstr "No se ha podido verificar este Tenant ID. Compruébelo en su "
-
-#: smartbot-wp.php:428
-msgid "SmartBot dashboard"
-msgstr "panel de SmartBot"
-
-#: smartbot-wp.php:440
+#: smartbot-wp.php:514
 msgid "Enable chatbot on frontend"
 msgstr "Activar el chatbot en la parte pública"
 
-#: smartbot-wp.php:447
-msgid "All pages (global)"
-msgstr "Todas las páginas (global)"
-
-#: smartbot-wp.php:448
-msgid "All pages except excluded (use list below)"
-msgstr "Todas las páginas excepto las excluidas (use la lista de abajo)"
-
-#: smartbot-wp.php:449
+#: smartbot-wp.php:522
 msgid "Only via [smartbot] shortcode"
 msgstr "Solo mediante el shortcode [smartbot]"
 
-#: smartbot-wp.php:470
-msgid "Comma-separated page/post IDs where the chatbot should NOT appear. Applies to \"All pages\" and \"All pages except excluded\" modes."
-msgstr "IDs de páginas o entradas separadas por comas donde el chatbot NO debe aparecer. Se aplica a los modos «Todas las páginas» y «Todas las páginas excepto las excluidas»."
-
-#: smartbot-wp.php:530
-msgid "SmartBot is connected and active."
-msgstr "SmartBot está conectado y activo."
-
-#: smartbot-wp.php:533
-msgid "Tenant ID is set but could not be verified. Check your connection."
-msgstr "El Tenant ID está configurado pero no se ha podido verificar. Compruebe su conexión."
-
-#: smartbot-wp.php:536
-msgid "Enter your Tenant ID to connect SmartBot."
-msgstr "Introduzca su Tenant ID para conectar SmartBot."
-
-#: smartbot-wp.php:542
-msgid "Embed Code (for reference)"
-msgstr "Código de incrustación (como referencia)"
-
-#: smartbot-wp.php:553
-msgid "This plugin handles embedding automatically — no manual code needed."
-msgstr "Este plugin gestiona la incrustación automáticamente: no necesita código manual."
-
-#: smartbot-wp.php:566
-msgid "What is SmartBot?"
-msgstr "¿Qué es SmartBot?"
-
-#: smartbot-wp.php:567
-msgid "SmartBot is an AI-powered chatbot that learns from your website content and answers visitor questions 24/7. Features include:"
-msgstr "SmartBot es un chatbot con IA que aprende del contenido de su sitio web y responde las preguntas de los visitantes 24/7. Sus funciones incluyen:"
-
-#: smartbot-wp.php:569
-msgid "AI-powered responses based on your site content"
-msgstr "Respuestas con IA basadas en el contenido de su sitio"
-
-#: smartbot-wp.php:570
-msgid "Visitor memory across sessions"
-msgstr "Memoria de visitantes entre sesiones"
-
-#: smartbot-wp.php:571
-msgid "Support ticket escalation"
-msgstr "Escalado a tickets de soporte"
-
-#: smartbot-wp.php:572
-msgid "GDPR-compliant, no cookies required"
-msgstr "Cumple el RGPD, sin necesidad de cookies"
-
-#: smartbot-wp.php:573
-msgid "Custom branding and colors"
-msgstr "Personalización de marca y colores"
-
-#: smartbot-wp.php:574
-msgid "Multi-language support (DE, EN, ES)"
-msgstr "Compatibilidad con varios idiomas (DE, EN, ES)"
-
-#: smartbot-wp.php:578
+#: smartbot-wp.php:642
 msgid "Learn More"
 msgstr "Más información"
 
-#: smartbot-wp.php:585
-msgid "Shortcode Usage"
-msgstr "Uso del shortcode"
-
-#: smartbot-wp.php:586
-msgid "You can also embed the chatbot on specific pages using:"
-msgstr "También puede incrustar el chatbot en páginas concretas usando:"
-
-#: smartbot-wp.php:588
-msgid "Set \"Show on\" to \"Only via shortcode\" to disable automatic embedding and control placement manually."
-msgstr "Establezca «Mostrar en» en «Solo mediante shortcode» para desactivar la incrustación automática y controlar la ubicación manualmente."
-
-#: smartbot-wp.php:339
+#: smartbot-wp.php:390
 msgid "Answer Language"
 msgstr "Idioma de respuesta"
 
-#: smartbot-wp.php:491
+#: smartbot-wp.php:564
 msgid "Use the language from my SmartBot account"
 msgstr "Usar el idioma de mi cuenta de SmartBot"
 
-#: smartbot-wp.php:497
+#: smartbot-wp.php:570
 msgid "Automatic (the visitor's language)"
 msgstr "Automático (el idioma del visitante)"
 
-#: smartbot-wp.php:510
+#: smartbot-wp.php:583
 msgid "Which language the chatbot answers in on this site. \"Automatic\" follows the language the visitor writes in. Changes take effect within 5 minutes, because the widget script is cached."
 msgstr "En qué idioma responde el chatbot en esta web. «Automático» sigue el idioma en el que escribe el visitante. Los cambios se aplican en un plazo de 5 minutos, porque el script del widget se guarda en caché."
 
 #. Plugin URI of the plugin
 #: smartbot-wp.php
 msgid "https://studiomeyer.io/wordpress-plugins/smartbot-ai-chatbot"
-msgstr ""
+msgstr "https://studiomeyer.io/wordpress-plugins/smartbot-ai-chatbot"
 
 #. Author of the plugin
 #: smartbot-wp.php
 msgid "StudioMeyer"
-msgstr ""
+msgstr "StudioMeyer"
 
 #. Author URI of the plugin
 #: smartbot-wp.php
 msgid "https://studiomeyer.io"
-msgstr ""
+msgstr "https://studiomeyer.io"
 
-#: smartbot-wp.php:155
+#: smartbot-wp.php:212
 msgid "SmartBot"
-msgstr ""
+msgstr "SmartBot"
 
 #. translators: 1: opening settings link tag, 2: closing link tag
-#: smartbot-wp.php:190
+#: smartbot-wp.php:253
 #, php-format
 msgid "SmartBot is ready! Go to %1$sSettings%2$s to connect your account."
-msgstr "¡SmartBot está listo! Vaya a %1$sAjustes%2$s para conectar su cuenta."
+msgstr "¡SmartBot está listo! Ve a %1$sAjustes%2$s para conectar tu cuenta."
 
-#: smartbot-wp.php:419
-msgid "smartbot.studiomeyer.io"
-msgstr ""
+#. Plugin Name of the plugin
+#: smartbot-wp.php
+msgid "SmartBot – AI Chatbot & Customer Support (GDPR, no API key)"
+msgstr "SmartBot – Chatbot con IA y atención al cliente (RGPD, sin clave API)"
+
+#. Description of the plugin
+#: smartbot-wp.php
+msgid "AI chatbot that answers visitor questions from your own site content, in 30 languages. Free plan with 50 messages per month, no API key and no cookies."
+msgstr "Chatbot con IA que responde a las preguntas de tus visitantes con el contenido de tu web, en 30 idiomas. Plan gratuito con 50 mensajes al mes, sin clave API y sin cookies."
+
+#: includes/class-smbot-service.php:279
+msgid "This Tenant ID is not known. Please check it in your SmartBot portal."
+msgstr "Este Tenant ID no existe. Compruébalo en tu portal de SmartBot."
+
+#: includes/class-smbot-service.php:280
+msgid "The SmartBot service cannot be reached right now. Please try again in a few minutes."
+msgstr "Ahora mismo no se puede contactar con el servicio SmartBot. Inténtalo de nuevo en unos minutos."
+
+#: includes/class-smbot-service.php:281
+msgid "Too many requests. Please check your inbox and spam folder, or try again in an hour."
+msgstr "Demasiadas solicitudes. Revisa tu bandeja de entrada y la carpeta de spam, o inténtalo de nuevo en una hora."
+
+#: includes/class-smbot-service.php:282
+msgid "The confirmation email could not be sent. Please try again later."
+msgstr "No se ha podido enviar el correo de confirmación. Inténtalo más tarde."
+
+#: includes/class-smbot-service.php:283
+msgid "The confirmation link has expired. Please request a new one."
+msgstr "El enlace de confirmación ha caducado. Solicita uno nuevo."
+
+#: includes/class-smbot-service.php:284
+msgid "Your email address is not confirmed yet. Please click the link in our email first."
+msgstr "Tu correo electrónico aún no está confirmado. Haz clic primero en el enlace de nuestro correo."
+
+#: includes/class-smbot-service.php:286
+msgid "The account could not be created. Please try again or paste an existing Tenant ID."
+msgstr "No se ha podido crear la cuenta. Inténtalo de nuevo o pega un Tenant ID existente."
+
+#: includes/class-smbot-setup.php:266
+msgid "Add an AI chatbot that answers your visitors around the clock. No code and no API key needed."
+msgstr "Un chatbot con IA que responde a tus visitantes a cualquier hora. Sin código y sin clave API."
+
+#: includes/class-smbot-setup.php:295
+msgid "Free plan, no credit card. We send you an email to confirm the address, then your site is connected."
+msgstr "Plan gratuito, sin tarjeta de crédito. Te enviamos un correo para confirmar la dirección y después tu web queda conectada."
+
+#: includes/class-smbot-setup.php:316
+#: includes/class-smbot-setup.php:349
+msgid "I have confirmed"
+msgstr "Ya he confirmado"
+
+#: includes/class-smbot-setup.php:317
+#: includes/class-smbot-setup.php:350
+msgid "Use a different email"
+msgstr "Usar otro correo"
+
+#: includes/class-smbot-setup.php:330
+msgid "Check your inbox"
+msgstr "Revisa tu bandeja de entrada"
+
+#. translators: %s: email address
+#: includes/class-smbot-setup.php:333
+#, php-format
+msgid "We sent an email to %s. Open the link in it and confirm your address. This page continues on its own afterwards."
+msgstr "Hemos enviado un correo a %s. Abre el enlace y confirma tu dirección. Después, esta página continúa sola."
+
+#: includes/class-smbot-setup.php:336
+msgid "Nothing there? Please look in your spam folder too. The link is valid for 24 hours."
+msgstr "¿No ha llegado nada? Mira también en la carpeta de spam. El enlace es válido durante 24 horas."
+
+#: includes/class-smbot-setup.php:357
+msgid "No account yet?"
+msgstr "¿Aún no tienes cuenta?"
+
+#: includes/class-smbot-setup.php:362
+msgid "Free plan with 50 messages per month, no credit card. We send you an email to confirm the address, then your site is connected."
+msgstr "Plan gratuito con 50 mensajes al mes, sin tarjeta de crédito. Te enviamos un correo para confirmar la dirección y después tu web queda conectada."
+
+#: includes/class-smbot-setup.php:384
+msgid "SmartBot is connected. Place the [smartbot] shortcode on the pages where it should appear."
+msgstr "SmartBot está conectado. Coloca el shortcode [smartbot] en las páginas donde deba aparecer."
+
+#: includes/class-smbot-setup.php:385
+msgid "SmartBot is live and answers visitors on your site."
+msgstr "SmartBot está activo y responde a los visitantes de tu web."
+
+#: includes/class-smbot-setup.php:386
+msgid "SmartBot is connected but switched off. You can switch it on in the settings."
+msgstr "SmartBot está conectado, pero desactivado. Puedes activarlo en los ajustes."
+
+#: includes/class-smbot-setup.php:387
+msgid "Almost there: the SmartBot service does not know this Tenant ID. Please check it on the settings page."
+msgstr "Ya casi está: el servicio SmartBot no conoce este Tenant ID. Compruébalo en la página de ajustes."
+
+#: includes/class-smbot-setup.php:388
+msgid "Your settings are saved, but the SmartBot service cannot be reached right now. Please check your site again in a few minutes."
+msgstr "Tus ajustes están guardados, pero ahora mismo no se puede contactar con el servicio SmartBot. Vuelve a mirar tu web en unos minutos."
+
+#: includes/class-smbot-setup.php:389
+msgid "Almost there: connect an account to show the chatbot on your site."
+msgstr "Ya casi está: conecta una cuenta para mostrar el chatbot en tu web."
+
+#: includes/class-smbot-setup.php:394
+msgid "It reads your public pages first. That can take a few minutes, and answers get better once it is done."
+msgstr "Primero lee tus páginas públicas. Puede tardar unos minutos y, cuando termina, las respuestas mejoran."
+
+#: includes/class-smbot-setup.php:402
+msgid "Open the SmartBot portal"
+msgstr "Abrir el portal de SmartBot"
+
+#: includes/class-smbot-setup.php:438
+msgid "Enjoying SmartBot? A quick review on WordPress.org would really help us."
+msgstr "¿Te gusta SmartBot? Una breve reseña en WordPress.org nos ayudaría mucho."
+
+#: smartbot-wp.php:140
+msgid "SmartBot AI Chatbot"
+msgstr "Chatbot con IA SmartBot"
+
+#: smartbot-wp.php:278
+msgid "Sending..."
+msgstr "Enviando…"
+
+#: smartbot-wp.php:279
+msgid "Confirmed. Connecting your site..."
+msgstr "Confirmado. Conectando tu web…"
+
+#: smartbot-wp.php:283
+msgid "Your WordPress site did not answer. Please check your connection and try again."
+msgstr "Tu sitio WordPress no ha respondido. Comprueba tu conexión e inténtalo de nuevo."
+
+#: smartbot-wp.php:294
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: smartbot-wp.php:341
+msgid "Connect your SmartBot account. You can find your Tenant ID in your SmartBot portal."
+msgstr "Conecta tu cuenta de SmartBot. Encontrarás tu Tenant ID en tu portal de SmartBot."
+
+#: smartbot-wp.php:443
+msgid "Saved, but the SmartBot service cannot be reached right now, so the Tenant ID was not checked."
+msgstr "Guardado, pero ahora mismo no se puede contactar con el servicio SmartBot, así que el Tenant ID no se ha comprobado."
+
+#: smartbot-wp.php:488
+msgid "Unknown Tenant ID"
+msgstr "Tenant ID desconocido"
+
+#: smartbot-wp.php:489
+msgid "Not checked"
+msgstr "Sin comprobar"
+
+#: smartbot-wp.php:502
+msgid "Look up your Tenant ID in the SmartBot portal"
+msgstr "Consultar tu Tenant ID en el portal de SmartBot"
+
+#: smartbot-wp.php:503
+msgid "Open the SmartBot portal to read conversations and edit your bot"
+msgstr "Abrir el portal de SmartBot para leer conversaciones y editar tu bot"
+
+#: smartbot-wp.php:521
+msgid "All pages, except the ones excluded below"
+msgstr "En todas las páginas, excepto las excluidas abajo"
+
+#: smartbot-wp.php:543
+msgid "IDs of pages or posts where the chatbot should not appear, separated by commas."
+msgstr "ID de las páginas o entradas donde el chatbot no debe aparecer, separados por comas."
+
+#: smartbot-wp.php:598
+msgid "SmartBot is connected. It appears on pages where you place the [smartbot] shortcode."
+msgstr "SmartBot está conectado. Aparece en las páginas donde coloques el shortcode [smartbot]."
+
+#: smartbot-wp.php:599
+msgid "SmartBot is connected and visible on your site."
+msgstr "SmartBot está conectado y visible en tu web."
+
+#: smartbot-wp.php:600
+msgid "SmartBot is connected but switched off. Tick \"Chatbot Active\" below to show it on your site."
+msgstr "SmartBot está conectado, pero desactivado. Marca «Chatbot activo» más abajo para mostrarlo en tu web."
+
+#: smartbot-wp.php:601
+msgid "The SmartBot service does not know this Tenant ID, so the chatbot does not appear."
+msgstr "El servicio SmartBot no conoce este Tenant ID, por eso el chatbot no aparece."
+
+#: smartbot-wp.php:602
+msgid "The SmartBot service cannot be reached right now. Your settings are safe, please reload this page in a few minutes."
+msgstr "Ahora mismo no se puede contactar con el servicio SmartBot. Tus ajustes están a salvo; recarga esta página en unos minutos."
+
+#: smartbot-wp.php:603
+msgid "Not connected yet. Create a free account below or paste your Tenant ID."
+msgstr "Aún sin conectar. Crea una cuenta gratuita abajo o pega tu Tenant ID."
+
+#: smartbot-wp.php:631
+msgid "What SmartBot does"
+msgstr "Qué hace SmartBot"
+
+#: smartbot-wp.php:633
+msgid "Reads your public pages and answers visitor questions from them"
+msgstr "Lee tus páginas públicas y responde con ellas a las preguntas de tus visitantes"
+
+#: smartbot-wp.php:634
+msgid "Answers in 30 languages, fixed or in the language of the visitor"
+msgstr "Responde en 30 idiomas, en uno fijo o en el idioma del visitante"
+
+#: smartbot-wp.php:637
+msgid "Sets no cookies"
+msgstr "No instala cookies"
+
+#: smartbot-wp.php:646
+msgid "Would you rather have the bot set up for you, or connected to your own tools? StudioMeyer does that as a service."
+msgstr "¿Prefieres que te configuremos el bot o que lo conectemos con tus propias herramientas? StudioMeyer lo ofrece como servicio."
+
+#: smartbot-wp.php:647
+msgid "Contact us"
+msgstr "Escríbenos"
+
+#: smartbot-wp.php:653
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: smartbot-wp.php:654
+msgid "To show the chatbot on selected pages only, set \"Show on\" to the shortcode option and place this on those pages:"
+msgstr "Para mostrar el chatbot solo en páginas concretas, elige la opción de shortcode en «Mostrar en» y coloca esto en esas páginas:"
+
+#. translators: %s: number of messages per month
+#: smartbot-wp.php:677
+#, php-format
+msgid "Free plan: %s message per month."
+msgid_plural "Free plan: %s messages per month."
+msgstr[0] "Plan gratuito: %s mensaje al mes."
+msgstr[1] "Plan gratuito: %s mensajes al mes."
+
+#. translators: %s: date
+#: smartbot-wp.php:683
+#, php-format
+msgid "The limit for this month is used up. The chat points visitors to your support email until %s."
+msgstr "El límite de este mes se ha agotado. Hasta el %s, el chat remite a los visitantes a tu correo de soporte."
+
+#: smartbot-wp.php:684
+msgid "The limit for this month is used up. The chat points visitors to your support email until next month."
+msgstr "El límite de este mes se ha agotado. Hasta el mes que viene, el chat remite a los visitantes a tu correo de soporte."
+
+#: smartbot-wp.php:689
+msgid "Need more? Contact us"
+msgstr "¿Necesitas más? Escríbenos"
+
+#: smartbot-wp.php:692
+msgid "The limit is not reached this month."
+msgstr "Este mes aún no se ha alcanzado el límite."
+
+#: smartbot-wp.php:696
+msgid "See the exact count in the portal"
+msgstr "Ver el recuento exacto en el portal"
+
+#: smartbot-wp.php:141
+msgid "This site uses the SmartBot AI chatbot, a service provided by StudioMeyer (https://studiomeyer.io). The chat widget is loaded from SmartBot servers, which receive your IP address as part of that request. The chatbot asks for your consent before you can send the first message. When you write to the chatbot, your messages are sent to SmartBot servers and processed by an AI model through the OpenAI API to create the answer. Email addresses and phone numbers that SmartBot recognizes are shortened first and stored separately, so that the operator of this website can reply to you. We ask OpenAI not to store these requests; by default OpenAI may keep them for up to 30 days to detect abuse. The conversation is stored on servers in Germany until the operator of this website deletes it, so that the operator can read it and the chatbot can continue it on your next visit. For this, a randomly generated visitor ID and your consent are stored in your browser (localStorage). The chatbot sets no cookies. Please do not enter sensitive data into the chat. You can ask the operator of this website to delete your conversations. SmartBot privacy policy: https://studiomeyer.io/privacy"
+msgstr "Esta web utiliza el chatbot con IA SmartBot, un servicio de StudioMeyer (https://studiomeyer.io). La ventana de chat se carga desde los servidores de SmartBot, que reciben su dirección IP con esa petición. Antes de poder enviar el primer mensaje, el chatbot le pide su consentimiento. Cuando escribe al chatbot, sus mensajes se envían a los servidores de SmartBot y un modelo de IA los procesa a través de la API de OpenAI para crear la respuesta. Los correos electrónicos y los teléfonos que SmartBot reconoce se acortan antes y se guardan por separado, para que el titular de esta web pueda responderle. Pedimos a OpenAI que no almacene estas peticiones; de forma predeterminada, OpenAI puede conservarlas hasta 30 días para detectar abusos. La conversación se guarda en servidores en Alemania hasta que el titular de esta web la elimina, para que pueda leerla y el chatbot pueda continuarla en su próxima visita. Para ello se guardan en su navegador (localStorage) un identificador de visitante generado al azar y su consentimiento. El chatbot no instala cookies. No introduzca datos sensibles en el chat. Puede pedir al titular de esta web que elimine sus conversaciones. Política de privacidad de SmartBot: https://studiomeyer.io/privacy"
+
+#: smartbot-wp.php:635
+msgid "Recognizes returning visitors"
+msgstr "Reconoce a los visitantes que vuelven"
+
+#: smartbot-wp.php:636
+msgid "Opens a support ticket and sends you an email when a visitor needs a person"
+msgstr "Abre un ticket de soporte y te envía un correo cuando un visitante necesita a una persona"
+
+#: smartbot-wp.php:638
+msgid "Uses your name, color and position for the chat window"
+msgstr "Usa el nombre, el color y la posición que elijas para la ventana de chat"
